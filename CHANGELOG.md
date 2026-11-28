@@ -5,36 +5,25 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.12.0] 2026-11-28
 ### Added
-- Added hover, pressed, focus and disabled states to buttons, sliders, combo boxes, tick boxes and scroll bars, identical in all apps
+- Buttons, sliders, combo boxes, tick boxes and scroll bars now show hover, pressed, focus and disabled states, identical in Mema, Mema.Mo and Mema.Re
 
 ### Changed
-- Changed submodule JUCE to tag 9.0.6; adapted the code to the changed MessageBoxOptions::withButton signature and the LADSPA plug-in host option, replaced the deprecated AlertWindow::showOkCancelBox by AlertWindow::showAsync
-- Changed Mema to a menu bar app without Dock icon on macOS
-- Changed colours, fonts and sizes of Mema, Mema.Mo and Mema.Re to come from a central theme in JUCE-AppBasics, without visible change
-- Changed the accent colour to be stored by name in the configuration; an accent colour stored by an earlier version resets to green
-- Changed the Mema.Re plug-in parameter controls to start with the small controls size like the other control formats
-- Changed tooltip, hyperlink and call out border colours to follow the palette, and the highlighted popup menu item to stay readable in both palettes
+- Mema is now a menu bar app without Dock icon on macOS
+- Mema, Mema.Mo and Mema.Re share one consistent look; tooltips, links, popup menus and call outs follow the light or dark palette and stay readable
+- The accent colour is stored by name; an accent colour saved by an earlier version resets to green
+- Mema.Re plug-in controls start with the small controls size, like the other control formats
+- Updated to JUCE 9.0.6
 
 ### Fixed
-- Fixed Mema.Mo and Mema.Re reconnecting in a loop after Mema rejected the connection; the rejection is now reported once and the client returns to service discovery
-- Fixed Mema.Mo and Mema.Re staying connected after a malformed message frame; the connection is now closed, reported and the client returns to service discovery
-- Fixed undefined return value of isFullscreenEnabled() on iOS, Android and Linux
-- Fixed Mema.Re replacing the whole local mute map on a mute click instead of changing only its own entry
-- Fixed Mema.Re matrix rotaries not following a changed accent colour
-- Fixed Mema.Re sending values from the 2D panning field without user action when selecting inputs or applying network states
-- Fixed Mema.Re not reporting ADM-OSC mute changes to Mema
-- Fixed Mema.Re settings menu actions being applied twice and closing the menu without selection changing settings
-- Fixed Mema.Re default configuration (control format, controls size, empty entries on first start)
-- Fixed Mema echoing a change back to the client it came from (mutes, crosspoints, plug-in parameters)
-- Fixed Mema reloading the plug-in when a UI setting changed
-- Fixed vertical meterbridge range text not being visible
-- Fixed Mema showing NLoad bars of disconnected clients
-- Fixed Mema UI exceeding the usable screen area; the crosspoint matrix now scrolls
-- Fixed missing close button of the Mema standalone window on Linux
-- Fixed Mema.Mo losing the channel count when the channel count menu is dismissed and an empty waveform for COUNT=0
-- Fixed Mema.Mo 2D output field geometry not following a channel configuration change
-- Fixed the Mema.Mo spectrum channel count button covering channel number 1
+- Mema.Mo and Mema.Re no longer reconnect in a loop after Mema rejected the connection or stay connected after a corrupt message; they report it once and return to service discovery
+- Mema no longer sends a change back to the client it came from, no longer reloads the plug-in when a UI setting changes and no longer shows NLoad bars of disconnected clients
+- Mema fits the usable screen (the crosspoint matrix scrolls), shows the vertical meterbridge range text and has a close button in its Linux window
+- Mema.Re: mute clicks change only the clicked mute, ADM-OSC mute changes reach Mema, the 2D panning field sends nothing without user action, settings menu actions apply once and first start uses the right defaults; matrix rotaries follow the accent colour
+- Mema.Mo: the channel count is kept when its menu is dismissed (COUNT=0 shows an empty waveform), the 2D output field follows channel configuration changes and the spectrum channel count button no longer covers channel 1
+- Fullscreen detection works on iOS, Android and Linux
 
 ## [0.11.1] 2026-09-09
 ### Added
