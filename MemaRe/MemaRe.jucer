@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <JUCERPROJECT id="ja98xe" name="Mema.Re" projectType="guiapp" useAppConfig="0"
-              jucerFormatVersion="1" version="0.11.2" companyWebsite="https://christianahrens.github.io/Mema"
+              jucerFormatVersion="1" version="0.12.0" companyWebsite="https://christianahrens.github.io/Mema"
               bundleIdentifier="com.ChristianAhrens.MemaRe" headerPath="../../../submodules/JUCE-AppBasics/Source&#10;../../../Source"
               defines="JUCE_USE_LAME_AUDIO_FORMAT=1,&#10;JUCE_USE_MP3AUDIOFORMAT=1,&#10;JUCE_DISPLAY_SPLASH_SCREEN=0"
               companyName="ChristianAhrens" companyCopyright="Copyright (c) 2025 Christian Ahrens.">
@@ -118,11 +118,11 @@
       <FILE id="Tt8bEQ" name="ProcessorDataAnalyzer.h" compile="0" resource="0"
             file="../Source/MemaProcessor/ProcessorDataAnalyzer.h"/>
       <FILE id="wfVH30" name="AboutComponent.cpp" compile="1" resource="0"
-            file="../Source/AboutComponent.cpp"/>
+            file="../submodules/JUCE-AppBasics/Source/AboutComponent.cpp"/>
       <FILE id="vkneaH" name="AboutComponent.h" compile="0" resource="0"
-            file="../Source/AboutComponent.h"/>
-      <FILE id="v69CCa" name="CustomPopupMenuComponent.h" compile="0" resource="0"
-            file="../Source/CustomPopupMenuComponent.h"/>
+            file="../submodules/JUCE-AppBasics/Source/AboutComponent.h"/>
+      <FILE id="v69CCa" name="CustomAboutItem.h" compile="0" resource="0"
+            file="../submodules/JUCE-AppBasics/Source/CustomAboutItem.h"/>
       <FILE id="Y0aPvI" name="Main.cpp" compile="1" resource="0" file="Main.cpp"/>
       <FILE id="ijXJpV" name="MainComponent.cpp" compile="1" resource="0"
             file="MainComponent.cpp"/>
@@ -131,6 +131,14 @@
             resource="0" file="../Source/MemaClientCommon/MemaClientConnectingComponent.cpp"/>
       <FILE id="tOFlwB" name="MemaClientConnectingComponent.h" compile="0"
             resource="0" file="../Source/MemaClientCommon/MemaClientConnectingComponent.h"/>
+      <FILE id="mMcB01" name="MemaClientMainComponentBase.cpp" compile="1"
+            resource="0" file="../Source/MemaClientCommon/MemaClientMainComponentBase.cpp"/>
+      <FILE id="mMcB02" name="MemaClientMainComponentBase.h" compile="0"
+            resource="0" file="../Source/MemaClientCommon/MemaClientMainComponentBase.h"/>
+      <FILE id="mMcA01" name="MemaClientAppConfigurationBase.cpp" compile="1"
+            resource="0" file="../Source/MemaClientCommon/MemaClientAppConfigurationBase.cpp"/>
+      <FILE id="mMcA02" name="MemaClientAppConfigurationBase.h" compile="0"
+            resource="0" file="../Source/MemaClientCommon/MemaClientAppConfigurationBase.h"/>
       <FILE id="Lxh6b5" name="MemaClientDiscoverComponent.cpp" compile="1"
             resource="0" file="../Source/MemaClientCommon/MemaClientDiscoverComponent.cpp"/>
       <FILE id="D4YQYR" name="MemaClientDiscoverComponent.h" compile="0"
@@ -175,8 +183,8 @@
                appSandboxOptions="com.apple.security.network.client,com.apple.security.network.server"
                networkingMulticast="1" iconComposerIcon="CCfJ0K">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="MemaRe"/>
-        <CONFIGURATION isDebug="0" name="Release" customXcodeFlags="OTHER_CODE_SIGN_FLAGS = $(inherited) --timestamp -s 'Developer ID Application: Christian Ahrens', CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO"
+        <CONFIGURATION isDebug="1" name="Debug" targetName="MemaRe" macOSDeploymentTarget="12.0"/>
+        <CONFIGURATION isDebug="0" name="Release" macOSDeploymentTarget="12.0" customXcodeFlags="OTHER_CODE_SIGN_FLAGS = $(inherited) --timestamp -s 'Developer ID Application: Christian Ahrens', CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO"
                        codeSigningIdentity="Developer ID Application: Christian Ahrens"
                        targetName="MemaRe"/>
       </CONFIGURATIONS>

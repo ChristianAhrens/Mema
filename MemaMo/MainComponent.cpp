@@ -18,7 +18,7 @@
 
 #include "MainComponent.h"
 
-#include "CustomPopupMenuComponent.h"
+#include <CustomAboutItem.h>
 #include "MemaMoComponent.h"
 #include "MemaClientCommon/MemaClientDiscoverComponent.h"
 #include "MemaClientCommon/MemaClientConnectingComponent.h"
@@ -33,8 +33,14 @@
 #include <iOS_utils.h>
 
 
+// the look-and-feel menu ids are handled by the shared base class
+static_assert(MainComponent::LookAndFeel_FollowHost == MemaClientMainComponentBase::SettingsLookAndFeel_FollowHost
+    && MainComponent::LookAndFeel_Dark == MemaClientMainComponentBase::SettingsLookAndFeel_Dark
+    && MainComponent::LookAndFeel_Light == MemaClientMainComponentBase::SettingsLookAndFeel_Light, "look-and-feel menu ids must match the base class");
+
+
 MainComponent::MainComponent()
-    : juce::Component()
+    : MemaClientMainComponentBase()
 {
     // create the configuration object (is being initialized from disk automatically)
     m_config = std::make_unique<MemaMoAppConfiguration>(JUCEAppBasics::AppConfigurationBase::getDefaultConfigFilePath());
@@ -50,26 +56,71 @@ MainComponent::MainComponent()
     m_networkConnection->onConnectionMade = [=]() {
         DBG(__FUNCTION__);
 
-        std::vector<Mema::SerializableMessage::SerializableMessageType> desiredTrafficTypes = {
-            Mema::SerializableMessage::EnvironmentParameters, 
-            Mema::SerializableMessage::ReinitIOCount, 
-            Mema::SerializableMessage::AnalyzerParameters, 
-            Mema::SerializableMessage::AudioInputBuffer, 
-            Mema::SerializableMessage::AudioOutputBuffer };
-        m_networkConnection->sendMessage(std::make_unique<Mema::DataTrafficTypeSelectionMessage>(desiredTrafficTypes)->getSerializedMessage());
-
-        setStatus(Status::Monitoring);
+        // Hello is the first thing sent on every connection, and gates everything else --
+        // see MemaProcessor::onMessageReceived. The traffic-type subscription and the move
+        // out of "connecting" status both wait for HelloAck, below.
+        m_networkConnection->sendMessage(std::make_unique<Mema::HelloMessage>(m_pairingToken)->getSerializedMessage());
     };
     m_networkConnection->onConnectionLost = [=]() {
         DBG(__FUNCTION__);
-        
+
+        if (m_connectionRejected)
+        {
+            // Mema rejected this client (see HelloReject below): do not retry, wait for the user to join a session again.
+            returnToDiscover();
+            return;
+        }
+
         connectToMema();
 
         setStatus(Status::Connecting);
     };
     m_networkConnection->onMessageReceived = [=](const juce::MemoryBlock& message) {
         auto knownMessage = Mema::SerializableMessage::initFromMemoryBlock(message);
-        if (auto const epm = dynamic_cast<const Mema::EnvironmentParametersMessage*>(knownMessage))
+        if (nullptr == knownMessage)
+        {
+            // Unknown type, version mismatch, or a truncated/malformed payload (see
+            // FrameReader in MemaMessages.h) -- either a build mismatch or a desynced byte
+            // stream, with no safe way to resynchronise mid-stream. Drop the connection. An explicit
+            // disconnect() does not deliver onConnectionLost, so report once and return to discover here.
+            DBG(juce::String(__FUNCTION__) << " disconnecting after an unrecognised/malformed frame");
+            if (m_networkConnection)
+                m_networkConnection->disconnect();
+            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon, "Connection closed", "Received invalid data from Mema (version mismatch or corrupted data stream). The connection was closed.");
+            returnToDiscover();
+            return;
+        }
+
+        if (auto const helloAck = dynamic_cast<const Mema::HelloAckMessage*>(knownMessage))
+        {
+            juce::ignoreUnused(helloAck);
+            std::vector<Mema::SerializableMessage::SerializableMessageType> desiredTrafficTypes = {
+                Mema::SerializableMessage::EnvironmentParameters,
+                Mema::SerializableMessage::ReinitIOCount,
+                Mema::SerializableMessage::AnalyzerParameters,
+                Mema::SerializableMessage::AudioInputBuffer,
+                Mema::SerializableMessage::AudioOutputBuffer };
+            m_networkConnection->sendMessage(std::make_unique<Mema::DataTrafficTypeSelectionMessage>(desiredTrafficTypes)->getSerializedMessage());
+
+            setStatus(Status::Monitoring);
+        }
+        else if (auto const helloReject = dynamic_cast<const Mema::HelloRejectMessage*>(knownMessage))
+        {
+            // Mema deliberately leaves the socket open rather than disconnecting itself right
+            // after queuing this (that would race its own per-connection send thread and could
+            // close the connection before the reject was actually written) -- so it's this side
+            // that closes the connection, now that the reject has definitely been received in
+            // full. onConnectionLost will fire; m_connectionRejected makes it return to the discover
+            // state instead of retrying, which would loop back into the same rejection.
+            // An explicit disconnect() does not necessarily deliver onConnectionLost, and the 5s connection
+            // timer would reconnect for as long as the status is Connecting -- so return to discover here as well.
+            m_connectionRejected = true;
+            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon, "Connection rejected", helloReject->getReason());
+            if (m_networkConnection)
+                m_networkConnection->disconnect();
+            returnToDiscover();
+        }
+        else if (auto const epm = dynamic_cast<const Mema::EnvironmentParametersMessage*>(knownMessage))
         {
             m_settingsHostLookAndFeelId = epm->getPaletteStyle();
             jassert(m_settingsHostLookAndFeelId >= JUCEAppBasics::CustomLookAndFeel::PS_Dark && m_settingsHostLookAndFeelId <= JUCEAppBasics::CustomLookAndFeel::PS_Light);
@@ -80,7 +131,7 @@ MainComponent::MainComponent()
                 onPaletteStyleChange(m_settingsHostLookAndFeelId, false/*do not follow local style any more if a message was received via net once*/);
             }
         }
-        else if (m_monitorComponent && nullptr != knownMessage && Status::Monitoring == m_currentStatus)
+        else if (m_monitorComponent && Status::Monitoring == m_currentStatus)
         {
             m_monitorComponent->handleMessage(*knownMessage);
         }
@@ -88,9 +139,6 @@ MainComponent::MainComponent()
     };
 
     m_monitorComponent = std::make_unique<MemaMoComponent>();
-    m_monitorComponent->onExitClick = [=]() {
-        setStatus(Status::Discovering);
-    };
     addAndMakeVisible(m_monitorComponent.get());
 
     m_discoverComponent = std::make_unique<MemaClientDiscoverComponent>();
@@ -108,12 +156,12 @@ MainComponent::MainComponent()
     m_connectingComponent = std::make_unique<MemaClientConnectingComponent>();
     addAndMakeVisible(m_connectingComponent.get());
 
-    m_aboutComponent = std::make_unique<AboutComponent>(BinaryData::MemaMoRect_png, BinaryData::MemaMoRect_pngSize);
+    m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::MemaMoRect_png, BinaryData::MemaMoRect_pngSize, "https://christianahrens.github.io/Mema");
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
-    m_aboutButton->setTooltip(juce::String("About") + juce::JUCEApplication::getInstance()->getApplicationName());
+    m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
         juce::PopupMenu aboutMenu;
-        aboutMenu.addCustomItem(1, std::make_unique<CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about") + juce::JUCEApplication::getInstance()->getApplicationName());
+        aboutMenu.addCustomItem(1, std::make_unique<JUCEAppBasics::CustomAboutItem>(m_aboutComponent.get(), juce::Rectangle<int>(250, 250)), nullptr, juce::String("Info about ") + juce::JUCEApplication::getInstance()->getApplicationName());
         aboutMenu.showMenuAsync(juce::PopupMenu::Options());
     };
     m_aboutButton->setAlwaysOnTop(true);
@@ -146,19 +194,16 @@ MainComponent::MainComponent()
     m_settingsItems[MemaMoSettingsOption::OutputVisuType_Quadrophonic] = std::make_pair(juce::AudioChannelSet::quadraphonic().getDescription().toStdString(), 0);
     m_settingsItems[MemaMoSettingsOption::OutputVisuType_Waveform] = std::make_pair("Waveform", 0);
     m_settingsItems[MemaMoSettingsOption::OutputVisuType_Spectrum] = std::make_pair("Spectrum", 0);
-    // default metering colour is green
-    m_settingsItems[MemaMoSettingsOption::MeteringColour_Green] = std::make_pair("Green", 1);
-    m_settingsItems[MemaMoSettingsOption::MeteringColour_Red] = std::make_pair("Red", 0);
-    m_settingsItems[MemaMoSettingsOption::MeteringColour_Blue] = std::make_pair("Blue", 0);
-    m_settingsItems[MemaMoSettingsOption::MeteringColour_Pink] = std::make_pair("Anni Pink", 0);
-    m_settingsItems[MemaMoSettingsOption::MeteringColour_Laser] = std::make_pair("Laser", 0);
+    // default accent colour is green
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[MemaMoSettingsOption::MeteringColour_First + i] = std::make_pair(JUCEAppBasics::Theme::getAccentMenuName(JUCEAppBasics::Theme::getAccentColourByIndex(i)).toStdString(), 0 == i ? 1 : 0);
 #if JUCE_WINDOWS || JUCE_MAC
     // fullscreen toggling
     m_settingsItems[MemaMoSettingsOption::FullscreenWindowMode] = std::make_pair("Toggle fullscreen mode" + fullscreenShortCutHint, 0);
 #endif
     // Further components
     m_settingsButton = std::make_unique<juce::DrawableButton>("Settings", juce::DrawableButton::ButtonStyle::ImageFitted);
-    m_settingsButton->setTooltip(juce::String("Settings for") + juce::JUCEApplication::getInstance()->getApplicationName());
+    m_settingsButton->setTooltip(juce::String("Settings for ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_settingsButton->onClick = [this] {
         juce::PopupMenu lookAndFeelSubMenu;
         for (int i = MemaMoSettingsOption::LookAndFeel_First; i <= MemaMoSettingsOption::LookAndFeel_Last; i++)
@@ -180,6 +225,8 @@ MainComponent::MainComponent()
         settingsMenu.addSeparator();
         settingsMenu.addItem(MemaMoSettingsOption::FullscreenWindowMode, m_settingsItems[MemaMoSettingsOption::FullscreenWindowMode].first, true, false);
 #endif
+        settingsMenu.addSeparator();
+        settingsMenu.addItem(MemaMoSettingsOption::PairingToken, "Pairing token...", true, false);
         settingsMenu.showMenuAsync(juce::PopupMenu::Options(), [=](int selectedId) {
             handleSettingsMenuResult(selectedId);
             if (m_config)
@@ -293,9 +340,9 @@ void MainComponent::resized()
 
     if (!juce::JUCEApplication::getInstance()->getCommandLineParameters().contains("--noconfigui"))
     {
-        m_aboutButton->setBounds(safeBounds.removeFromTop(35).removeFromLeft(30).removeFromBottom(30));
-        m_settingsButton->setBounds(safeBounds.removeFromTop(35).removeFromLeft(30).removeFromBottom(30));
-        m_disconnectButton->setBounds(safeBounds.removeFromTop(35).removeFromLeft(30).removeFromBottom(30));
+        m_aboutButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+        m_settingsButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+        m_disconnectButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
     }
 }
 
@@ -339,40 +386,10 @@ void MainComponent::handleSettingsMenuResult(int selectedId)
         handleSettingsMeteringColourMenuResult(selectedId);
     else if (MemaMoSettingsOption::FullscreenWindowMode == selectedId)
         handleSettingsFullscreenModeToggleResult();
+    else if (MemaMoSettingsOption::PairingToken == selectedId)
+        showPairingTokenDialog();
     else
         jassertfalse; // unhandled menu entry!?
-}
-
-void MainComponent::handleSettingsLookAndFeelMenuResult(int selectedId)
-{
-    // helper internal function to avoid code clones
-    std::function<void(int, int, int)> setSettingsItemsCheckState = [=](int a, int b, int c) {
-        m_settingsItems[MemaMoSettingsOption::LookAndFeel_FollowHost].second = a;
-        m_settingsItems[MemaMoSettingsOption::LookAndFeel_Dark].second = b;
-        m_settingsItems[MemaMoSettingsOption::LookAndFeel_Light].second = c;
-    };
-
-    switch (selectedId)
-    {
-    case MemaMoSettingsOption::LookAndFeel_FollowHost:
-        setSettingsItemsCheckState(1, 0, 0);
-        if (onPaletteStyleChange && m_settingsHostLookAndFeelId != -1)
-            onPaletteStyleChange(m_settingsHostLookAndFeelId, false);
-        break;
-    case MemaMoSettingsOption::LookAndFeel_Dark:
-        setSettingsItemsCheckState(0, 1, 0);
-        if (onPaletteStyleChange)
-            onPaletteStyleChange(JUCEAppBasics::CustomLookAndFeel::PS_Dark, false);
-        break;
-    case MemaMoSettingsOption::LookAndFeel_Light:
-        setSettingsItemsCheckState(0, 0, 1);
-        if (onPaletteStyleChange)
-            onPaletteStyleChange(JUCEAppBasics::CustomLookAndFeel::PS_Light, false);
-        break;
-    default:
-        jassertfalse; // unknown id fed in unintentionally ?!
-        break;
-    }
 }
 
 void MainComponent::handleSettingsOutputVisuTypeMenuResult(int selectedId)
@@ -471,52 +488,17 @@ void MainComponent::handleSettingsOutputVisuTypeMenuResult(int selectedId)
 
 void MainComponent::handleSettingsMeteringColourMenuResult(int selectedId)
 {
-    // helper internal function to avoid code clones
-    std::function<void(int, int, int, int, int)> setSettingsItemsCheckState = [=](int green, int red, int blue, int pink, int laser) {
-        m_settingsItems[MemaMoSettingsOption::MeteringColour_Green].second = green;
-        m_settingsItems[MemaMoSettingsOption::MeteringColour_Red].second = red;
-        m_settingsItems[MemaMoSettingsOption::MeteringColour_Blue].second = blue;
-        m_settingsItems[MemaMoSettingsOption::MeteringColour_Pink].second = pink;
-        m_settingsItems[MemaMoSettingsOption::MeteringColour_Laser].second = laser;
-        };
-
-    switch (selectedId)
+    // the settings menu entries are in the order of JUCEAppBasics::Theme::AccentColour
+    const auto index = selectedId - MemaMoSettingsOption::MeteringColour_First;
+    if (0 > index || JUCEAppBasics::Theme::numAccentColours <= index)
     {
-    case MemaMoSettingsOption::MeteringColour_Green:
-        setSettingsItemsCheckState(1, 0, 0, 0, 0);
-        setMeteringColour(juce::Colours::forestgreen);
-        break;
-    case MemaMoSettingsOption::MeteringColour_Red:
-        setSettingsItemsCheckState(0, 1, 0, 0, 0);
-        setMeteringColour(juce::Colours::orangered);
-        break;
-    case MemaMoSettingsOption::MeteringColour_Blue:
-        setSettingsItemsCheckState(0, 0, 1, 0, 0);
-        setMeteringColour(juce::Colours::dodgerblue);
-        break;
-    case MemaMoSettingsOption::MeteringColour_Pink:
-        setSettingsItemsCheckState(0, 0, 0, 1, 0);
-        setMeteringColour(juce::Colours::deeppink);
-        break;
-    case MemaMoSettingsOption::MeteringColour_Laser:
-        setSettingsItemsCheckState(0, 0, 0, 0, 1);
-        setMeteringColour(juce::Colour(0xd1, 0xff, 0x4f));
-        break;
-    default:
-        break;
+        jassertfalse; // unknown id fed in unintentionally ?!
+        return;
     }
-}
 
-void MainComponent::handleSettingsFullscreenModeToggleResult()
-{
-    toggleFullscreenMode();
-}
-
-void MainComponent::toggleFullscreenMode()
-{
-    auto enabled = isFullscreenEnabled();
-    if (onSetFullscreenWindow)
-        onSetFullscreenWindow(!enabled);
+    for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
+        m_settingsItems[MemaMoSettingsOption::MeteringColour_First + i].second = (i == index) ? 1 : 0;
+    setMeteringColour(JUCEAppBasics::Theme::getAccentColour(JUCEAppBasics::Theme::getAccentColourByIndex(index)));
 }
 
 void MainComponent::setMeteringColour(const juce::Colour& meteringColour)
@@ -531,22 +513,7 @@ void MainComponent::setMeteringColour(const juce::Colour& meteringColour)
 
 void MainComponent::applyMeteringColour()
 {
-    auto customLookAndFeel = dynamic_cast<JUCEAppBasics::CustomLookAndFeel*>(&getLookAndFeel());
-    if (customLookAndFeel)
-    {
-        switch (customLookAndFeel->getPaletteStyle())
-        {
-        case JUCEAppBasics::CustomLookAndFeel::PS_Light:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_meteringColour.brighter());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_meteringColour);
-            break;
-        case JUCEAppBasics::CustomLookAndFeel::PS_Dark:
-        default:
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId, m_meteringColour.darker());
-            getLookAndFeel().setColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId, m_meteringColour);
-            break;
-        }
-    }
+    JUCEAppBasics::CustomLookAndFeel::applyAccentColour(getLookAndFeel(), m_meteringColour);
 }
 
 std::optional<int> MainComponent::getNumVisibleChannels()
@@ -559,67 +526,17 @@ std::optional<int> MainComponent::getNumVisibleChannels()
         return m_monitorComponent->getNumVisibleChannels();
 }
 
-void MainComponent::setStatus(const Status& s)
+void MainComponent::returnToDiscover()
 {
-    m_currentStatus = s;
-    juce::MessageManager::callAsync([safeThis = juce::Component::SafePointer<MainComponent>(this)]() {
-        if (safeThis)
-            safeThis->resized();
-    });
-}
-
-const MainComponent::Status MainComponent::getStatus()
-{
-    return m_currentStatus;
-}
-
-void MainComponent::connectToMema()
-{
-    if (m_connectingComponent)
-        m_connectingComponent->setMasterServiceDescription(m_selectedService.description);
+    m_connectionRejected = false;
+    m_selectedService = {};
     if (m_discoverComponent)
-        m_discoverComponent->setMasterServiceDescription(m_selectedService.description);
+        m_discoverComponent->resetServices();
 
-    setStatus(Status::Connecting);
+    if (m_config)
+        m_config->triggerConfigurationDump();
 
-    timerCallback(); // avoid codeclones by manually trigger the timed connection attempt once
-
-    // restart connection attempt after 5s, in case something got stuck...
-    startTimer(5000);
-}
-
-void MainComponent::timerCallback()
-{
-    if (Status::Connecting == getStatus())
-    {
-        auto sl = m_discoverComponent->getAvailableServices();
-        auto const& iter = std::find_if(sl.begin(), sl.end(), [=](const auto& service) { return service.description == m_selectedService.description; });
-        if (iter != sl.end())
-        {
-            if ((m_selectedService.address != iter->address && m_selectedService.port != iter->port && m_selectedService.description != iter->description) || !m_networkConnection->isConnected())
-            {
-                m_selectedService = *iter;
-                if (m_networkConnection)
-                    m_networkConnection->ConnectToSocket(m_selectedService.address.toString(), m_selectedService.port);
-            }
-            else if (m_networkConnection && !m_networkConnection->isConnected())
-                m_networkConnection->RetryConnectToSocket();
-        }
-    }
-    else
-        stopTimer();
-}
-
-bool MainComponent::keyPressed(const juce::KeyPress& key)
-{
-    // Ctrl+F11 on Windows/Linux, Cmd+Ctrl+F on macOS
-    if (key == juce::KeyPress(juce::KeyPress::F11Key, juce::ModifierKeys::ctrlModifier, 0) ||
-        key == juce::KeyPress('f', juce::ModifierKeys::commandModifier | juce::ModifierKeys::ctrlModifier, 0))
-    {
-        toggleFullscreenMode();
-        return true;
-    }
-    return false;
+    setStatus(Status::Discovering);
 }
 
 void MainComponent::performConfigurationDump()
@@ -632,6 +549,8 @@ void MainComponent::performConfigurationDump()
         auto serviceDescriptionXmlElmement = std::make_unique<juce::XmlElement>(MemaMoAppConfiguration::getTagName(MemaMoAppConfiguration::TagID::SERVICEDESCRIPTION));
         serviceDescriptionXmlElmement->addTextElement(m_selectedService.description);
         connectionConfigXmlElement->addChildElement(serviceDescriptionXmlElmement.release());
+
+        connectionConfigXmlElement->setAttribute(MemaMoAppConfiguration::getAttributeName(MemaMoAppConfiguration::AttributeID::PAIRINGTOKEN), m_pairingToken);
 
         m_config->setConfigState(std::move(connectionConfigXmlElement), MemaMoAppConfiguration::getTagName(MemaMoAppConfiguration::TagID::CONNECTIONCONFIG));
 
@@ -660,7 +579,7 @@ void MainComponent::performConfigurationDump()
         for (int i = MemaMoSettingsOption::MeteringColour_First; i <= MemaMoSettingsOption::MeteringColour_Last; i++)
         {
             if (m_settingsItems[i].second == 1)
-                meteringColourXmlElmement->addTextElement(juce::String(i));
+                meteringColourXmlElmement->addTextElement(JUCEAppBasics::Theme::getAccentName(JUCEAppBasics::Theme::getAccentColourByIndex(i - MemaMoSettingsOption::MeteringColour_First)));
         }
         visuConfigXmlElement->addChildElement(meteringColourXmlElmement.release());
 
@@ -688,6 +607,9 @@ void MainComponent::onConfigUpdated()
                 connectToMema();
             }
         }
+
+        // Defaults to empty (no token configured) for a config written before this attribute existed.
+        m_pairingToken = connectionConfigState->getStringAttribute(MemaMoAppConfiguration::getAttributeName(MemaMoAppConfiguration::AttributeID::PAIRINGTOKEN));
     }
 
     auto visuConfigState = m_config->getConfigState(MemaMoAppConfiguration::getTagName(MemaMoAppConfiguration::TagID::VISUCONFIG));
@@ -706,30 +628,17 @@ void MainComponent::onConfigUpdated()
             auto outputVisuTypeSettingsOptionId = outputVisuTypeXmlElement->getAllSubText().getIntValue();
             handleSettingsOutputVisuTypeMenuResult(outputVisuTypeSettingsOptionId);
             auto numVisibleChannels = outputVisuTypeXmlElement->getIntAttribute(MemaMoAppConfiguration::getAttributeName(MemaMoAppConfiguration::AttributeID::COUNT), -1);
-            if (m_monitorComponent && -1 < numVisibleChannels)
+            if (m_monitorComponent && 0 < numVisibleChannels) // 0 (written by an older version after a dismissed channel count menu) and -1 (unset) keep the default
                 m_monitorComponent->setNumVisibleChannels(std::uint16_t(numVisibleChannels));
         }
 
         auto meteringColourXmlElement = visuConfigState->getChildByName(MemaMoAppConfiguration::getTagName(MemaMoAppConfiguration::TagID::METERINGCOLOUR));
         if (meteringColourXmlElement)
         {
-            auto meteringColourSettingsOptionId = meteringColourXmlElement->getAllSubText().getIntValue();
-            handleSettingsMeteringColourMenuResult(meteringColourSettingsOptionId);
+            // the accent colour is persisted by name; an unknown value (e.g. a value of an older version) falls back to the default
+            const auto accent = JUCEAppBasics::Theme::findAccentByName(meteringColourXmlElement->getAllSubText().trim()).value_or(JUCEAppBasics::Theme::AccentColour::Green);
+            handleSettingsMeteringColourMenuResult(MemaMoSettingsOption::MeteringColour_First + static_cast<int>(accent));
         }
     }
-}
-
-bool MainComponent::isFullscreenEnabled()
-{
-#if JUCE_WINDOWS
-    return juce::Desktop::getInstance().getKioskModeComponent() != nullptr;
-#elif JUCE_MAC
-    if (auto* topLevel = getTopLevelComponent())
-        if (auto* peer = topLevel->getPeer())
-            return peer->isFullScreen();
-
-    jassertfalse;
-    return false;
-#endif
 }
 

@@ -53,7 +53,7 @@ void TwoDFieldOutputComponent::paint (juce::Graphics& g)
         paintLevelMeterIndication(g, m_directionlessChannelsArea, m_directionLessChannelTypes);
 
     // draw dBFS
-    g.setFont(12.0f);
+    g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
     g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
     juce::String rangeText;
     if (getUsesValuesInDB())
@@ -261,7 +261,7 @@ void TwoDFieldOutputComponent::paintLevelMeterIndication(juce::Graphics& g, cons
     auto meterMaxLength = visuArea.getHeight();
     auto meterLeft = levelMeterArea.getX() + 0.5f * meterSpacing;
 
-    g.setFont(14.0f);
+    g.setFont(JUCEAppBasics::Theme::Type::body);
     for (auto const& channelType : channelsToPaint)
     {
         auto level = m_levelData.GetLevel(getChannelNumberForChannelTypeInCurrentConfiguration(channelType));
@@ -300,6 +300,20 @@ void TwoDFieldOutputComponent::paintLevelMeterIndication(juce::Graphics& g, cons
     // draw a simple baseline
     g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
     g.drawLine(juce::Line<float>(levelMeterArea.getX(), visuAreaOrigY, levelMeterArea.getX() + visuArea.getWidth(), visuAreaOrigY));
+}
+
+bool TwoDFieldOutputComponent::setChannelConfiguration(const juce::AudioChannelSet& channelLayout)
+{
+    auto wasUpdated = TwoDFieldBase::setChannelConfiguration(channelLayout);
+    if (wasUpdated)
+    {
+        // the areas and speaker positions depend on the channel configuration, but are only calculated in resized(), which is not
+        // triggered by a parent setting unchanged bounds (e.g. a format change with the same aspect ratio, 5.0 -> 7.0)
+        resized();
+        repaint();
+    }
+
+    return wasUpdated;
 }
 
 void TwoDFieldOutputComponent::resized()

@@ -93,7 +93,7 @@ void MeterbridgeComponent::paint(Graphics& g)
         auto meterMaxLength = visuArea.getHeight();
         auto meterLeft = 0.5f * meterSpacing;
 
-        g.setFont(14.0f);
+        g.setFont(JUCEAppBasics::Theme::Type::body);
         for (unsigned long i = 1; i <= channelCount; ++i)
         {
             auto level = m_levelData.GetLevel(i);
@@ -133,7 +133,7 @@ void MeterbridgeComponent::paint(Graphics& g)
         g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
         g.drawLine(juce::Line<float>(0.0f, visuAreaOrigY, visuAreaWidth, visuAreaOrigY));
         // draw dBFS
-        g.setFont(12.0f);
+        g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
         g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
         juce::String rangeText;
         if (getUsesValuesInDB())
@@ -155,7 +155,7 @@ void MeterbridgeComponent::paint(Graphics& g)
         auto meterMaxLength = visuArea.getWidth();
         auto meterTop = 0.5f * meterSpacing;
 
-        g.setFont(14.0f);
+        g.setFont(JUCEAppBasics::Theme::Type::body);
         for (unsigned long i = 1; i <= channelCount; ++i)
         {
             auto level = m_levelData.GetLevel(i);
@@ -195,7 +195,7 @@ void MeterbridgeComponent::paint(Graphics& g)
         g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
         g.drawLine(juce::Line<float>(0.0f, 0.0f, 0.0f, visuAreaHeight));
         // draw dBFS
-        g.setFont(12.0f);
+        g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
         g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
         juce::String rangeText;
         if (getUsesValuesInDB())
@@ -203,9 +203,10 @@ void MeterbridgeComponent::paint(Graphics& g)
         else
             rangeText = "0 ... 1";
 
+        // rotate the text to read bottom-to-top along the right edge (juce::AffineTransform::rotated expects radians)
         g.setOrigin(visuArea.getBottomLeft());
-        g.addTransform(juce::AffineTransform().rotated(90));
-        g.drawText(rangeText, visuArea, juce::Justification::topRight, true);
+        g.addTransform(juce::AffineTransform().rotated(-juce::MathConstants<float>::halfPi));
+        g.drawText(rangeText, juce::Rectangle<int>(0, 0, visuArea.getHeight(), visuArea.getWidth()), juce::Justification::bottomRight, true);
     }
 }
 

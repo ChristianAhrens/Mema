@@ -28,7 +28,7 @@
 class LoadBar;
 class NetworkHealthBar;
 class EmptySpace;
-class AboutComponent;
+namespace JUCEAppBasics { class AboutComponent; }
 
 namespace Mema
 {
@@ -47,7 +47,7 @@ namespace Mema
  *   are updated from the `Mema` singleton's timer callback via `updateCpuUsageBar()` and
  *   `updateNetworkUsage()`.
  * - Exposes a settings popup menu (gear icon) for look-and-feel, metering colour, load/save config.
- * - Persists its own state (standalone mode, palette, metering colour) via `XmlConfigurableElement`
+ * - Persists its own state (palette, metering colour; the standalone window mode is not persisted) via `XmlConfigurableElement`
  *   within the main `MemaAppConfiguration` XML under `<UICONFIG>`.
  * - Reacts to OS dark-mode changes via `juce::DarkModeSettingListener` when "Automatic" palette is selected.
  *
@@ -84,8 +84,9 @@ public:
         MeteringColour_Pink,                         ///< Pink metering bars.
         MeteringColour_Laser,                        ///< High-visibility laser-green metering bars.
         MeteringColour_Last = MeteringColour_Laser,
-        LoadConfig,  ///< Load configuration from file.
-        SaveConfig   ///< Save configuration to file.
+        LoadConfig,    ///< Load configuration from file.
+        SaveConfig,    ///< Save configuration to file.
+        PairingToken   ///< Set/clear the pairing token new network clients must present.
     };
 
 public:
@@ -123,7 +124,7 @@ public:
 
     /**
      * @brief Updates the CPU-load progress bar to reflect the current audio processing load.
-     * @details Called from the `Mema` singleton's `juce::Timer` callback (~1 Hz) after querying
+     * @details Called from the `Mema` singleton's `juce::Timer` callback (2 Hz) after querying
      *          `AudioDeviceManager::getCpuUsage()`.
      * @param loadPercent CPU load as a percentage in [0, 100].
      */
@@ -165,6 +166,7 @@ public:
     //========================================================================*
     /** @brief Propagates a look-and-feel change to all child buttons and bars. */
     void lookAndFeelChanged() override;
+    void userTriedToCloseWindow() override;
 
     //==========================================================================
     /**
@@ -188,6 +190,8 @@ public:
     std::function<void(const JUCEAppBasics::CustomLookAndFeel::PaletteStyle&)>  onPaletteStyleChange; ///< Called when palette style changes.
     std::function<void()>       onLoadConfig;              ///< Called when the user selects Load Config.
     std::function<void()>       onSaveConfig;              ///< Called when the user selects Save Config.
+    std::function<juce::String()>              onGetPairingToken;    ///< Called to fetch the currently configured pairing token when the dialog opens.
+    std::function<void(const juce::String&)>   onPairingTokenChanged; ///< Called with the new token when the user confirms the pairing token dialog.
 
 private:
     //========================================================================*
@@ -197,6 +201,8 @@ private:
     void handleSettingsLookAndFeelMenuResult(int selectedId);
     /** @brief Applies a metering colour change selected from the settings submenu. @param selectedId The menu item ID corresponding to a `MemaSettingsOption` metering colour value. */
     void handleSettingsMeteringColourMenuResult(int selectedId);
+    /** @brief Shows a text-entry dialog to view/set/clear the pairing token, firing `onPairingTokenChanged` on confirm. */
+    void showPairingTokenDialog();
 
     //========================================================================*
     /** @brief Stores a new metering colour and triggers `applyMeteringColour()`. @param meteringColour The new colour to use for metering bars. */
@@ -219,7 +225,7 @@ private:
 
     juce::Component* m_editorComponent = nullptr; ///< Borrowed pointer to the MemaProcessorEditor; not owned by this component.
 
-    std::unique_ptr<AboutComponent>             m_aboutComponent; ///< The about popup component shown when m_aboutButton is clicked.
+    std::unique_ptr<JUCEAppBasics::AboutComponent>             m_aboutComponent; ///< The about popup component shown when m_aboutButton is clicked.
 
     std::map<int, std::pair<std::string, int>>  m_settingsItems; ///< Mapping from settings menu item ID to {display label, MemaSettingsOption value}.
 
@@ -229,8 +235,10 @@ private:
 
     juce::Colour m_meteringColour = juce::Colours::forestgreen; ///< Currently active metering bar colour.
 
-    static constexpr int sc_buttonSize = 26; ///< Fixed width and height of all toolbar icon buttons, in pixels.
+    static constexpr int sc_buttonSize = JUCEAppBasics::Theme::Size::toolbarIconCompact; ///< Fixed width and height of all toolbar icon buttons, in pixels.
     static constexpr int sc_loadNetWidth = 70; ///< Fixed width of the CPU and network load bars, in pixels.
+    static constexpr int sc_screenMarginWidth = 60;  ///< Horizontal room kept free on the screen for the callout border / window frame, in pixels.
+    static constexpr int sc_screenMarginHeight = 100; ///< Vertical room kept free on the screen for the callout border and arrow or the window frame, in pixels.
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MemaUIComponent)
 };
