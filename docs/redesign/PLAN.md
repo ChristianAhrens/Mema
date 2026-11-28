@@ -66,6 +66,8 @@ The proposal is deliberately staged so that **every stage ends in a state that c
 
 ### Stage R0: decide what "complete redesign" means (no code)
 
+**Status (2026-11-28):** largely answered in `docs/redesign/DIRECTION.md`: no structural layout change in any app; the components get a new look (radius, mute outline, crosspoint, meter scale, toolbar plate) inside the existing layouts. Open points are listed in its section 6; R1 should start with the tokens in its section 4.
+
 The earlier plan ended at "redesign of components without a layout change". A redesign that changes layout and look beyond that was intended but has never been written down. Nothing below R1 should start before this is answered by the owner. The assistant prepares the questions and a visual reference; the owner decides.
 
 Questions to answer, per app and for the shared language:
