@@ -18,6 +18,8 @@
 
 #include "MeterbridgeComponent.h"
 
+#include <numeric>
+
 #include <CustomLookAndFeel.h>
 
 namespace Mema
@@ -97,20 +99,23 @@ std::vector<std::pair<float, juce::String>> getScaleTicks(bool usesValuesInDB)
 MeterbridgeComponent::Layout MeterbridgeComponent::getLayout() const
 {
     auto bounds = getLocalBounds();
-    const auto withLabels = m_showScale && getWidth() >= minSizeForLabels && getHeight() >= minSizeForLabels;
+    const auto withNumbers = m_showScale && getWidth() >= minSizeForLabels && getHeight() >= minSizeForLabels;
+    const auto withLabels = withNumbers && m_scaleLabels != ScaleLabels::None;
 
     Layout layout;
     layout.withLabels = withLabels;
+    layout.withNumbers = withNumbers;
     if (m_direction == Direction::Horizontal)
     {
-        // vertical bars side by side: scale labels on the left, channel numbers below the bars
-        layout.scaleArea = bounds.removeFromLeft(withLabels ? scaleGutterWidth : 0);
-        layout.numberArea = bounds.removeFromBottom(withLabels ? labelStripHeight : 0);
+        // vertical bars side by side: scale labels on the left or right, channel numbers below the bars
+        const auto gutter = withLabels ? scaleGutterWidth : 0;
+        layout.scaleArea = m_scaleLabels == ScaleLabels::Right ? bounds.removeFromRight(gutter) : bounds.removeFromLeft(gutter);
+        layout.numberArea = bounds.removeFromBottom(withNumbers ? labelStripHeight : 0);
     }
     else
     {
         // horizontal bars stacked: channel numbers on the left, scale labels below the bars
-        layout.numberArea = bounds.removeFromLeft(withLabels ? scaleGutterWidth : 0);
+        layout.numberArea = bounds.removeFromLeft(withNumbers ? scaleGutterWidth : 0);
         layout.scaleArea = bounds.removeFromBottom(withLabels ? labelStripHeight : 0);
     }
     // keep the bars clear of the baseline
@@ -125,39 +130,51 @@ MeterbridgeComponent::Layout MeterbridgeComponent::getLayout() const
     return layout;
 }
 
-void MeterbridgeComponent::updateScaleCache(float pixelScale)
+void MeterbridgeComponent::drawScale(juce::Graphics& g, const juce::Colour& lineColour, const juce::Colour& textColour)
 {
-    const auto lineColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId);
-    const auto textColour = getLookAndFeel().findColour(juce::TextButton::textColourOffId);
-
-    const ScaleCacheKey key{ getWidth(), getHeight(), m_direction, getUsesValuesInDB(), pixelScale, lineColour.getARGB(), textColour.getARGB() };
-    if (m_scaleCache.isValid() && key == m_scaleCacheKey)
-        return;
-    m_scaleCacheKey = key;
-
-    // the scale is static: grid lines, tick labels and baseline are drawn once into an image and only blitted per frame
-    m_scaleCache = juce::Image(juce::Image::ARGB, juce::jmax(1, juce::roundToInt(getWidth() * pixelScale)), juce::jmax(1, juce::roundToInt(getHeight() * pixelScale)), true);
-    juce::Graphics g(m_scaleCache);
-    g.addTransform(juce::AffineTransform::scale(pixelScale));
-
     const auto layout = getLayout();
     const auto bars = layout.barsArea.toFloat();
     const auto ticks = getScaleTicks(getUsesValuesInDB());
     const auto labelHeight = JUCEAppBasics::Theme::Type::visuCaption + 3.0f;
     g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
 
-    for (const auto& tick : ticks)
+    // labels that would collide on a short or narrow meter are left out; the end labels have priority, then the ones far from the ends
+    std::vector<bool> showLabel(ticks.size(), false);
     {
+        const auto alongLength = m_direction == Direction::Horizontal ? bars.getHeight() : bars.getWidth();
+        const auto minSeparation = m_direction == Direction::Horizontal ? labelHeight : 24.0f;
+        std::vector<size_t> order(ticks.size());
+        std::iota(order.begin(), order.end(), size_t(0));
+        auto distanceToEnds = [&](size_t i) { return (i == 0 || i == ticks.size() - 1) ? 2.0f : juce::jmin(ticks[i].first, 1.0f - ticks[i].first); };
+        std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) { return distanceToEnds(a) > distanceToEnds(b); });
+        std::vector<float> shownPositions;
+        for (auto i : order)
+        {
+            const auto position = ticks[i].first * alongLength;
+            if (std::all_of(shownPositions.begin(), shownPositions.end(), [&](float other) { return std::abs(other - position) >= minSeparation; }))
+            {
+                showLabel[i] = true;
+                shownPositions.push_back(position);
+            }
+        }
+    }
+
+    for (size_t tickIndex = 0; tickIndex < ticks.size(); ++tickIndex)
+    {
+        const auto& tick = ticks[tickIndex];
         if (m_direction == Direction::Horizontal)
         {
             const auto y = bars.getBottom() - tick.first * bars.getHeight();
             g.setColour(lineColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
             g.drawHorizontalLine(juce::roundToInt(y), bars.getX(), bars.getRight());
-            if (layout.withLabels)
+            if (layout.withLabels && showLabel[tickIndex])
             {
                 const auto labelY = juce::jlimit(0.0f, static_cast<float>(getHeight()) - labelHeight, y - 0.5f * labelHeight);
                 g.setColour(textColour);
-                g.drawText(tick.second, juce::Rectangle<float>(0.0f, labelY, static_cast<float>(scaleGutterWidth - 3), labelHeight), juce::Justification::centredRight);
+                if (m_scaleLabels == ScaleLabels::Right)
+                    g.drawText(tick.second, juce::Rectangle<float>(bars.getRight() + 3.0f, labelY, static_cast<float>(scaleGutterWidth - 3), labelHeight), juce::Justification::centredLeft);
+                else
+                    g.drawText(tick.second, juce::Rectangle<float>(0.0f, labelY, static_cast<float>(scaleGutterWidth - 3), labelHeight), juce::Justification::centredRight);
             }
         }
         else
@@ -165,7 +182,7 @@ void MeterbridgeComponent::updateScaleCache(float pixelScale)
             const auto x = bars.getX() + tick.first * bars.getWidth();
             g.setColour(lineColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
             g.drawVerticalLine(juce::roundToInt(x), bars.getY(), bars.getBottom());
-            if (layout.withLabels)
+            if (layout.withLabels && showLabel[tickIndex])
             {
                 const auto labelW = 24.0f;
                 const auto labelX = juce::jlimit(bars.getX(), bars.getRight() - labelW, x - 0.5f * labelW);
@@ -183,21 +200,23 @@ void MeterbridgeComponent::updateScaleCache(float pixelScale)
         g.drawVerticalLine(juce::roundToInt(bars.getX()) - 1, bars.getY(), bars.getBottom());
 }
 
+
 void MeterbridgeComponent::resized()
 {
     AbstractAudioVisualizer::resized();
-    m_scaleCache = {};
-}
-
-void MeterbridgeComponent::lookAndFeelChanged()
-{
-    m_scaleCache = {};
 }
 
 void MeterbridgeComponent::paint(Graphics& g)
 {
 	// (Our component is opaque, so we must completely fill the background with a solid colour)
-	g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+	if (m_roundedCorners)
+	{
+		g.fillAll(getLookAndFeel().findColour(juce::Slider::backgroundColourId));
+		g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+		g.fillRoundedRectangle(getLocalBounds().toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+	}
+	else
+		g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
 
     const auto channelCount = static_cast<unsigned long>(m_channelCount);
     if (0 == channelCount)
@@ -208,13 +227,10 @@ void MeterbridgeComponent::paint(Graphics& g)
     if (bars.isEmpty())
         return;
 
-    // scale, grid and baseline from the cache
-    const auto pixelScale = g.getInternalContext().getPhysicalPixelScaleFactor();
+    // the scale is cheap to draw (a few lines and labels): drawing it directly measured faster than blitting a cached image of
+    // the whole component, especially with the software renderer
     if (m_showScale)
-    {
-        updateScaleCache(pixelScale);
-        g.drawImage(m_scaleCache, getLocalBounds().toFloat());
-    }
+        drawScale(g, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId), getLookAndFeel().findColour(juce::TextButton::textColourOffId));
 
     const auto& laf = getLookAndFeel();
     const auto peakColour = laf.findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringPeakColourId);
@@ -282,13 +298,13 @@ void MeterbridgeComponent::paint(Graphics& g)
         g.setColour(hasSignal ? textColour : textColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
         if (horizontal)
         {
-            const auto numberArea = layout.withLabels ? layout.numberArea.toFloat() : juce::Rectangle<float>(bars.getX(), bars.getBottom() - spacing - 2.0f, bars.getWidth(), spacing);
+            const auto numberArea = layout.withNumbers ? layout.numberArea.toFloat() : juce::Rectangle<float>(bars.getX(), bars.getBottom() - spacing - 2.0f, bars.getWidth(), spacing);
             g.drawText(juce::String(i), juce::Rectangle<float>(bars.getX() + offset - 0.5f * spacing, numberArea.getY(), thickness + spacing, numberArea.getHeight()), juce::Justification::centred);
         }
         else
         {
-            const auto numberWidth = layout.withLabels ? layout.numberArea.toFloat().getWidth() : 0.5f * bars.getWidth();
-            const auto numberLeft = layout.withLabels ? layout.numberArea.toFloat().getX() : bars.getX();
+            const auto numberWidth = layout.withNumbers ? layout.numberArea.toFloat().getWidth() : 0.5f * bars.getWidth();
+            const auto numberLeft = layout.withNumbers ? layout.numberArea.toFloat().getX() : bars.getX();
             g.drawText(juce::String(i), juce::Rectangle<float>(numberLeft, bars.getY() + offset, numberWidth, thickness), juce::Justification::centred);
         }
 
@@ -326,7 +342,21 @@ void MeterbridgeComponent::setShowScale(bool showScale)
     if (m_showScale == showScale)
         return;
     m_showScale = showScale;
-    m_scaleCache = {};
+    repaint();
+}
+
+void MeterbridgeComponent::setScaleLabels(ScaleLabels scaleLabels)
+{
+    if (m_scaleLabels == scaleLabels)
+        return;
+    m_scaleLabels = scaleLabels;
+    resized();
+    repaint();
+}
+
+void MeterbridgeComponent::setRoundedCorners(bool roundedCorners)
+{
+    m_roundedCorners = roundedCorners;
     repaint();
 }
 

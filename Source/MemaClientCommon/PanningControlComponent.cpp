@@ -91,6 +91,9 @@ void PanningControlComponent::paint(juce::Graphics& g)
     auto bounds = getLocalBounds();
     g.fillRect(bounds.removeFromTop(ctrlsSize).removeFromRight(getWidth() - ctrlsSize));
     g.fillRect(bounds);
+
+    // upper-left corner: the colour of the controls areas, the toolbar plate lies on it
+    g.fillRect(juce::Rectangle<int>(0, 0, ctrlsSize, ctrlsSize));
 }
 
 void PanningControlComponent::resized()

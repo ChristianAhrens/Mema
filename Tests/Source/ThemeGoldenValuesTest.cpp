@@ -251,7 +251,8 @@ public:
             expect (T::Size::controlRadius == 3 && T::Size::plateRadius == 6);
             expect (T::Space::xs == 2 && T::Space::s == 4 && T::Space::m == 8 && T::Space::l == 12 && T::Space::xl == 16 && T::Space::xxl == 24);
             expect (T::Alpha::disabled == 0.5f && T::Alpha::panel == 0.93f && T::Alpha::separator == 0.35f && T::Alpha::grip == 0.75f);
-            expect (T::Alpha::emptyText == 0.45f && T::Alpha::flashDim == 0.25f && T::Alpha::mutedText == 0.6f && T::Alpha::trackHover == 0.2f && T::Alpha::trackPressed == 0.3f);
+            expect (T::Alpha::emptyText == 0.45f && T::Alpha::flashDim == 0.25f && T::Alpha::mutedText == 0.6f && T::Alpha::trackHover == 0.2f && T::Alpha::trackPressed == 0.3f
+                    && T::Alpha::plateSeeThrough == 0.55f && T::Alpha::plateSeeThroughShift == 0.75f);
             expect (T::Size::trackWidth == 4 && T::Size::thinLine == 1.5f);
         }
 

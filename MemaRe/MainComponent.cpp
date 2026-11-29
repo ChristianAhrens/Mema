@@ -168,6 +168,7 @@ MainComponent::MainComponent()
     addAndMakeVisible(m_connectingComponent.get());
 
     m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::MemaReRect_png, BinaryData::MemaReRect_pngSize, "https://christianahrens.github.io/Mema");
+    m_toolbarPlate.setSeeThrough(true); // content may reach up behind the plate
     addAndMakeVisible(m_toolbarPlate);
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
     m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());

@@ -70,11 +70,9 @@ void FaderbankControlComponent::paint(juce::Graphics& g)
     g.fillRect(getLocalBounds().removeFromTop(ctrlsSize + s_scrollbarsize).removeFromRight(getWidth() - ctrlsSize - s_scrollbarsize));
     g.fillRect(getLocalBounds().removeFromLeft(ctrlsSize + s_scrollbarsize).removeFromBottom(getHeight() - ctrlsSize - s_scrollbarsize));
 
-    // upper-left controls rectangle background
+    // upper-left corner: the colour of the controls areas, the toolbar plate lies on it
     g.setColour(getLookAndFeel().findColour(juce::Slider::backgroundColourId));
     g.fillRect(juce::Rectangle<int>(0, 0, ctrlsSize + s_scrollbarsize, ctrlsSize + s_scrollbarsize));
-    g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
-    g.fillRect(juce::Rectangle<int>(0, 0, ctrlsSize, ctrlsSize));
 }
 
 void FaderbankControlComponent::resized()

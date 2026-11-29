@@ -77,6 +77,7 @@ private:
     std::vector<Mema::PluginParameterInfo>  m_pluginParameterInfos;
 
     juce::Rectangle<int>                    m_parameterBounds;
+    juce::Rectangle<int>                    m_headerPlateBounds;       ///< Rounded surface behind the enable, pre/post and name controls of the header.
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginControlComponent)
 };

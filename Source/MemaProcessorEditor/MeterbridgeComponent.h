@@ -45,7 +45,6 @@ public:
     //==============================================================================
     void paint (Graphics&) override;
     void resized() override;
-    void lookAndFeelChanged() override;
 
     //==============================================================================
     void processingDataChanged(AbstractProcessorData* data) override;
@@ -54,6 +53,12 @@ public:
     void setDirection(Direction direction);
     /** Shows the level scale (grid, tick labels, baseline and a strip for the channel numbers). On by default; compact uses leave it off. */
     void setShowScale(bool showScale);
+    /** Draws the box as a surface with rounded corners that show the parent's gap colour. */
+    void setRoundedCorners(bool roundedCorners);
+    /** Where the tick labels of the scale are placed. The grid lines are drawn regardless, so that two meters that share
+     *  one strip of labels between them (left meter: Right, right meter: None) both show the scale. */
+    enum class ScaleLabels { Left, Right, None };
+    void setScaleLabels(ScaleLabels scaleLabels);
     void setChannelCount(int channelCount);
     int getChannelCount();
 
@@ -62,32 +67,19 @@ private:
     struct Layout
     {
         juce::Rectangle<int> barsArea, scaleArea, numberArea;
-        bool withLabels = false;
+        bool withLabels = false;    ///< tick labels are shown
+        bool withNumbers = false;   ///< a strip (column) for the channel numbers is reserved
     };
     Layout getLayout() const;
 
-    /** What the cached scale image depends on. */
-    struct ScaleCacheKey
-    {
-        int width{ 0 }, height{ 0 };
-        Direction direction{ Vertical };
-        bool usesValuesInDB{ true };
-        float pixelScale{ 1.0f };
-        juce::uint32 lineColour{ 0 }, textColour{ 0 };
-        bool operator==(const ScaleCacheKey& other) const
-        {
-            return width == other.width && height == other.height && direction == other.direction && usesValuesInDB == other.usesValuesInDB
-                && pixelScale == other.pixelScale && lineColour == other.lineColour && textColour == other.textColour;
-        }
-    };
-    void updateScaleCache(float pixelScale);
+    void drawScale(juce::Graphics& g, const juce::Colour& lineColour, const juce::Colour& textColour);
 
-    juce::Image         m_scaleCache;
-    ScaleCacheKey       m_scaleCacheKey;
     ProcessorLevelData  m_levelData;
     Direction m_direction{ Vertical };
     int m_channelCount{ 0 };
     bool m_showScale{ true };
+    bool m_roundedCorners{ false };
+    ScaleLabels m_scaleLabels{ ScaleLabels::Left };
     
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MeterbridgeComponent)
 };
