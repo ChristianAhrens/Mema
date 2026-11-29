@@ -124,6 +124,14 @@ Local corrections that are allowed within "no layout change" (proposals, to conf
 4. Umsci level meter and 2D fields of Mema.Mo/Umsci: same line/track roles as above, or keep their current drawing apart from colours?
 5. Order of the remaining mock-ups (suggestion: Mema call out, then Mema.Mo meter bridge, then Mema.Re panning and strip, then Umsci).
 
+## 6.1 Answers to the open questions (2026-11-28)
+
+The owner delegated 1 and 2 to the assistant ("whatever makes sense for the new design"; earlier decisions were based on the legacy design). Resolved as follows; the owner can still overrule.
+
+1. **Menu font: 16.** One step fewer in the type scale (equals `dialogBody`), and the 3 px radius and 35 px rows read better with slightly smaller menu text. `Type::menu` changes from 17 to 16 together with the popup menu restyle in R2, not before, so the pixels stay unchanged in R1.
+2. **Spacing scale: introduce now**, 4 px base: `Space::xs` 2, `s` 4, `m` 8, `l` 12, `xl` 16, `xxl` 24. Elevation stays surfaces plus 1 px lines (no shadows except the call out box). Literals in the apps are converted to the tokens view by view in R3, without changing pixels unless a view is redrawn anyway.
+3. and 4. remain open and are not blocking R1.
+
 ## 7. Decision log (from the design session)
 
 Earlier decisions of the analysis (E1–E14) and of the decision round before the bug fixing (E15–E30) are summarised in `PLAN.md` 1.2 where they still apply. Added in this session after the analysis:
