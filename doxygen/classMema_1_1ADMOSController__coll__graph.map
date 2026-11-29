@@ -1,0 +1,7 @@
+<map id="Mema::ADMOSController" name="Mema::ADMOSController">
+<area shape="rect" id="Node000001" title="Receives ADM&#45;OSC UDP packets and translates them into panning position and mute updates." alt="" coords="261,57,444,85"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,213,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,50,263,57,258,58,228,56"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="26,92,192,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,89,258,84,263,84,208,94"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="MemaMoComponent" name="MemaMoComponent">
+<area shape="rect" id="Node000001" title="Central monitoring panel of the Mema.Mo application." alt="" coords="79,81,236,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,41,145,80,140,81,97,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,5,328,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,42,174,83,172,78,215,44"/>
+</map>

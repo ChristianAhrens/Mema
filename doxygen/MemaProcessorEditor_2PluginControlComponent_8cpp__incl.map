@@ -1,0 +1,14 @@
+<map id="Source/MemaProcessorEditor/PluginControlComponent.cpp" name="Source/MemaProcessorEditor/PluginControlComponent.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="111,5,325,50"/>
+<area shape="rect" id="Node000002" href="$MemaProcessorEditor_2PluginControlComponent_8h.html" title=" " alt="" coords="120,98,316,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,48,220,83,215,82,217,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="105,266,211,294"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="118,119,91,127,63,138,37,154,16,175,10,186,8,196,16,217,31,234,49,247,92,266,88,269,46,252,27,238,12,220,3,196,5,184,12,172,34,150,60,134,89,122,122,116"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="25,182,192,210"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="198,128,140,175,137,170,202,124"/>
+<area shape="rect" id="Node000005" href="$MemaPluginParameterInfo_8h.html" title=" " alt="" coords="216,174,438,218"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="236,124,289,164,283,164,235,129"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="462,182,622,210"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="270,124,478,177,473,179,270,129"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="285,218,200,262,198,257,280,219"/>
+</map>

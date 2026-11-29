@@ -1,0 +1,17 @@
+<map id="Source/MemaProcessor/ProcessorDataAnalyzer.h" name="Source/MemaProcessor/ProcessorDataAnalyzer.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="141,5,328,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="77,249,184,277"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,36,107,44,73,57,43,75,18,100,9,118,9,137,16,156,27,175,61,210,99,240,94,241,58,214,23,178,11,158,4,138,4,117,14,96,39,70,71,52,105,39,143,32"/>
+<area shape="rect" id="Node000003" href="$ProcessorAudioSignalData_8h.html" title=" " alt="" coords="28,98,233,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,52,161,90,157,86,209,48"/>
+<area shape="rect" id="Node000005" href="$ProcessorLevelData_8h.html" title=" " alt="" coords="257,98,420,126"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="262,48,313,88,307,89,262,53"/>
+<area shape="rect" id="Node000006" href="$ProcessorSpectrumData_8h.html" title=" " alt="" coords="444,98,633,126"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="315,48,478,93,473,95,315,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="133,124,133,234,128,233,128,127"/>
+<area shape="rect" id="Node000004" href="$AbstractProcessorData_8h.html" title=" " alt="" coords="208,174,389,201"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="161,124,257,166,253,168,160,129"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="271,201,175,245,173,240,266,202"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="333,125,315,162,311,158,329,128"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="493,127,357,171,355,166,498,125"/>
+</map>

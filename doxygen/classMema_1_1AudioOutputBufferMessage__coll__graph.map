@@ -1,0 +1,9 @@
+<map id="Mema::AudioOutputBufferMessage" name="Mema::AudioOutputBufferMessage">
+<area shape="rect" id="Node000001" title="Carries a post&#45;matrix output audio buffer streamed continuously from Mema to subscribed clients." alt="" coords="5,232,254,260"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1AudioBufferMessage.html" title="Base message carrying a serialised audio buffer and its flow&#45;direction metadata." alt="" coords="27,157,232,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,198,132,233,127,231,128,202"/>
+<area shape="rect" id="Node000003" href="$classMema_1_1SerializableMessage.html" title="Base class for all messages exchanged between Mema, Mema.Mo, and Mema.Re over TCP." alt="" coords="27,81,232,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,122,132,157,127,155,128,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="72,5,187,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="130,46,132,81,127,80,129,51"/>
+</map>

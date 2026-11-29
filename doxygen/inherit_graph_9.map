@@ -1,0 +1,37 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,282,120,310"/>
+<area shape="rect" id="Node000001" href="$classMema_1_1ADMOSController_1_1ADMOSCParameterChangedMessage.html" title=" " alt="" coords="168,204,437,249"/>
+<area shape="poly" id="edge78_Node000000_Node000001" title=" " alt="" coords="118,274,167,258,211,247,207,251,168,264,121,278"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1PluginParameterInfosChangedMessage.html" title="Internal JUCE message posted to the message thread when plugin parameter descriptors change." alt="" coords="198,273,407,318"/>
+<area shape="poly" id="edge79_Node000000_Node000002" title=" " alt="" coords="134,293,199,294,195,297,137,298"/>
+<area shape="rect" id="Node000003" href="$classMema_1_1SerializableMessage.html" title="Base class for all messages exchanged between Mema, Mema.Mo, and Mema.Re over TCP." alt="" coords="200,342,404,370"/>
+<area shape="poly" id="edge80_Node000000_Node000003" title=" " alt="" coords="116,313,168,328,218,340,213,343,167,333,118,317"/>
+<area shape="rect" id="Node000004" href="$classMema_1_1AnalyzerParametersMessage.html" title="Carries audio&#45;device parameters (sample rate, block size) from Mema to clients." alt="" coords="509,5,710,50"/>
+<area shape="poly" id="edge81_Node000003_Node000004" title=" " alt="" coords="417,342,435,328,458,297,466,264,465,232,460,198,454,164,453,130,461,95,483,61,511,42,507,46,487,64,466,97,458,130,459,164,465,197,471,231,472,265,463,299,439,332,420,346"/>
+<area shape="rect" id="Node000005" href="$classMema_1_1AudioBufferMessage.html" title="Base message carrying a serialised audio buffer and its flow&#45;direction metadata." alt="" coords="508,74,712,102"/>
+<area shape="poly" id="edge82_Node000003_Node000005" title=" " alt="" coords="417,342,435,328,454,303,462,277,462,250,459,223,455,195,455,167,463,140,483,112,509,97,505,101,487,116,468,142,461,168,460,195,464,222,467,250,467,278,459,305,439,332,420,346"/>
+<area shape="rect" id="Node000008" href="$classMema_1_1ControlParametersMessage.html" title="Full routing&#45;matrix state snapshot exchanged bidirectionally between Mema and Mema...." alt="" coords="485,126,734,154"/>
+<area shape="poly" id="edge85_Node000003_Node000008" title=" " alt="" coords="417,341,435,328,451,309,458,290,458,248,459,205,467,184,483,163,502,152,498,156,487,167,471,186,464,206,464,248,463,291,455,312,439,332,421,345"/>
+<area shape="rect" id="Node000009" href="$classMema_1_1DataTrafficTypeSelectionMessage.html" title="Sent by a client to opt in to receiving specific message types from Mema." alt="" coords="494,177,725,222"/>
+<area shape="poly" id="edge86_Node000003_Node000009" title=" " alt="" coords="418,339,435,328,446,318,453,306,459,282,465,257,472,244,483,232,505,221,501,224,487,236,476,248,470,259,464,284,458,308,451,321,439,332,421,343"/>
+<area shape="rect" id="Node000010" href="$classMema_1_1EnvironmentParametersMessage.html" title="Carries the active look&#45;and&#45;feel palette style from Mema to connected clients." alt="" coords="496,247,723,291"/>
+<area shape="poly" id="edge87_Node000003_Node000010" title=" " alt="" coords="413,335,436,328,460,315,484,301,520,291,515,293,486,306,462,320,438,333,416,340"/>
+<area shape="rect" id="Node000011" href="$classMema_1_1HelloAckMessage.html" title="Sent by Mema after accepting a client&#39;s Hello; unlocks the normal message flow." alt="" coords="516,315,703,343"/>
+<area shape="poly" id="edge88_Node000003_Node000011" title=" " alt="" coords="419,343,518,336,514,338,421,348"/>
+<area shape="rect" id="Node000012" href="$classMema_1_1HelloMessage.html" title="First message sent by a client immediately after connecting; carries the pairing token." alt="" coords="528,367,691,395"/>
+<area shape="poly" id="edge89_Node000003_Node000012" title=" " alt="" coords="420,363,530,373,526,375,421,368"/>
+<area shape="rect" id="Node000013" href="$classMema_1_1HelloRejectMessage.html" title="Sent by Mema instead of HelloAck when a client&#39;s Hello is rejected (pairing&#45;token mismatch)." alt="" coords="508,419,711,447"/>
+<area shape="poly" id="edge90_Node000003_Node000013" title=" " alt="" coords="366,372,486,404,541,418,536,419,484,409,367,377"/>
+<area shape="rect" id="Node000014" href="$classMema_1_1PluginParameterInfosMessage.html" title="Carries the plugin name and complete parameter descriptor list from Mema to Mema.Re clients." alt="" coords="505,471,714,515"/>
+<area shape="poly" id="edge91_Node000003_Node000014" title=" " alt="" coords="338,376,406,416,486,456,520,470,515,470,484,461,403,421,338,381"/>
+<area shape="rect" id="Node000015" href="$classMema_1_1PluginParameterValueMessage.html" title="Carries a single normalised plugin parameter value from Mema.Re to Mema." alt="" coords="503,540,716,585"/>
+<area shape="poly" id="edge92_Node000003_Node000015" title=" " alt="" coords="325,379,393,453,437,492,486,525,513,540,508,540,484,530,434,496,389,457,324,385"/>
+<area shape="rect" id="Node000016" href="$classMema_1_1PluginProcessingStateMessage.html" title="Carries the plugin enabled and pre/post insertion state between Mema and Mema.Re." alt="" coords="502,609,717,654"/>
+<area shape="poly" id="edge93_Node000003_Node000016" title=" " alt="" coords="317,381,344,429,381,486,429,545,457,572,486,595,509,609,504,609,484,599,453,576,425,549,377,489,340,431,316,386"/>
+<area shape="rect" id="Node000017" href="$classMema_1_1ReinitIOCountMessage.html" title="Instructs clients to tear down and rebuild their UI for a new channel count." alt="" coords="500,678,719,706"/>
+<area shape="poly" id="edge94_Node000003_Node000017" title=" " alt="" coords="313,382,335,444,370,520,393,560,420,599,451,634,487,664,507,678,502,677,483,669,448,638,416,602,389,563,365,523,330,446,311,387"/>
+<area shape="rect" id="Node000006" href="$classMema_1_1AudioInputBufferMessage.html" title="Carries a pre&#45;matrix input audio buffer streamed continuously from Mema to subscribed clients." alt="" coords="788,48,1025,76"/>
+<area shape="poly" id="edge83_Node000005_Node000006" title=" " alt="" coords="726,75,790,71,785,74,728,80"/>
+<area shape="rect" id="Node000007" href="$classMema_1_1AudioOutputBufferMessage.html" title="Carries a post&#45;matrix output audio buffer streamed continuously from Mema to subscribed clients." alt="" coords="782,100,1031,128"/>
+<area shape="poly" id="edge84_Node000005_Node000007" title=" " alt="" coords="726,96,784,102,779,104,728,101"/>
+</map>

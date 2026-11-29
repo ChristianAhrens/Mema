@@ -1,0 +1,32 @@
+<map id="MemaRe/Main.cpp" name="MemaRe/Main.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="245,5,388,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="309,342,415,370"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,32,186,47,121,71,90,88,61,107,35,131,13,158,9,168,9,178,14,201,19,252,26,272,43,292,61,303,86,313,151,329,225,340,296,349,291,350,224,345,150,334,84,318,58,308,40,296,22,275,14,254,8,202,3,178,3,167,9,155,31,127,57,103,87,83,119,66,184,42,247,28"/>
+<area shape="rect" id="Node000003" href="$MemaRe_2MainComponent_8h.html" title=" " alt="" coords="246,81,387,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="318,31,319,66,314,64,315,36"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="411,81,555,109"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="346,31,442,74,437,75,346,36"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="244,102,183,110,117,121,61,137,40,147,26,158,21,168,20,177,27,200,40,232,54,254,74,273,102,292,149,315,199,331,248,342,296,351,291,351,248,347,197,336,147,320,99,296,70,277,50,258,35,234,22,202,15,178,16,167,22,155,37,143,59,132,116,116,182,105,248,99"/>
+<area shape="rect" id="Node000004" href="$MemaReAppConfiguration_8h.html" title=" " alt="" coords="757,165,961,193"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="387,104,399,106,573,129,746,154,779,162,773,162,745,159,572,134,399,111,388,110"/>
+<area shape="rect" id="Node000007" href="$MemaClientControlComponentBase_8h.html" title=" " alt="" coords="37,157,279,201"/>
+<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="289,111,215,151,212,147,293,108"/>
+<area shape="rect" id="Node000009" href="$MemaClientMainComponentBase_8h.html" title=" " alt="" coords="491,157,734,201"/>
+<area shape="poly" id="edge13_Node000003_Node000009" title=" " alt="" coords="364,107,522,151,517,153,364,112"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="264,258,459,286"/>
+<area shape="poly" id="edge16_Node000003_Node000010" title=" " alt="" coords="321,107,346,201,357,244,352,242,341,202,318,111"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="354,165,468,193"/>
+<area shape="poly" id="edge17_Node000003_Node000011" title=" " alt="" coords="332,107,387,155,382,155,331,112"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="787,194,669,222,613,237,574,252,557,262,546,273,535,284,518,296,469,320,421,339,419,334,467,315,515,292,531,280,542,269,554,258,571,247,611,232,668,217,793,193"/>
+<area shape="rect" id="Node000005" href="$MemaClientAppConfigurationBase_8h.html" title=" " alt="" coords="585,249,827,294"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="840,192,757,244,755,239,835,194"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="696,342,873,370"/>
+<area shape="poly" id="edge9_Node000004_Node000006" title=" " alt="" coords="861,191,858,240,852,268,841,295,829,316,812,334,810,329,824,312,837,293,847,266,852,239,857,195"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="617,294,431,341,430,336,612,295"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="727,292,764,331,759,330,725,297"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="173,199,208,245,254,292,286,314,320,335,315,335,283,319,251,296,204,248,171,204"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="112,258,190,286"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="158,199,156,243,151,241,155,204"/>
+<area shape="poly" id="edge14_Node000009_Node000002" title=" " alt="" coords="589,201,473,296,402,337,400,332,470,292,584,203"/>
+<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="555,201,413,255,412,250,550,203"/>
+</map>

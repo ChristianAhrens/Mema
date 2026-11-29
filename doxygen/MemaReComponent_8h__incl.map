@@ -1,0 +1,27 @@
+<map id="MemaRe/MemaReComponent.h" name="MemaRe/MemaReComponent.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="226,5,454,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="501,266,608,294"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="275,35,178,63,126,82,78,103,39,128,15,155,9,169,9,184,14,200,26,216,48,228,90,238,215,255,361,266,489,276,483,276,360,272,215,260,89,243,46,233,22,220,9,202,4,185,4,168,10,152,35,124,75,99,124,77,177,58,279,32"/>
+<area shape="rect" id="Node000003" href="$FaderbankControlComponent_8h.html" title=" " alt="" coords="489,81,719,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="382,31,522,75,517,77,382,36"/>
+<area shape="rect" id="Node000006" href="$PanningControlComponent_8h.html" title=" " alt="" coords="743,81,958,126"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="428,31,731,79,726,82,428,36"/>
+<area shape="rect" id="Node000007" href="$MemaClientCommon_2PluginControlComponent_8h.html" title=" " alt="" coords="215,81,465,126"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="341,31,342,66,337,64,339,36"/>
+<area shape="rect" id="Node000008" href="$MemaPluginParameterInfo_8h.html" title=" " alt="" coords="36,174,246,218"/>
+<area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="288,35,246,55,204,83,175,120,156,160,151,157,171,117,201,79,244,50,292,32"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="600,125,564,253,560,250,596,127"/>
+<area shape="rect" id="Node000004" href="$MemaClientControlComponentBase_8h.html" title=" " alt="" coords="617,174,839,218"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="634,123,689,165,683,164,633,129"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="684,218,597,262,595,257,679,220"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="689,266,767,294"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="730,217,730,252,726,249,726,221"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="859,124,867,172,864,197,852,220,821,235,763,249,623,272,623,267,762,243,820,230,849,216,859,196,862,172,856,128"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="824,125,770,167,768,162,819,127"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="423,124,467,144,506,172,521,190,533,210,550,252,545,250,529,213,517,193,502,176,464,148,422,129"/>
+<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="433,124,623,169,617,170,433,129"/>
+<area shape="poly" id="edge13_Node000007_Node000008" title=" " alt="" coords="290,128,204,169,201,165,295,125"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="270,182,492,210"/>
+<area shape="poly" id="edge15_Node000007_Node000009" title=" " alt="" coords="351,124,371,169,366,167,348,128"/>
+<area shape="poly" id="edge14_Node000008_Node000002" title=" " alt="" coords="247,215,488,264,484,267,246,221"/>
+</map>

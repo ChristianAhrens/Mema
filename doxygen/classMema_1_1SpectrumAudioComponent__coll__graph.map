@@ -1,0 +1,11 @@
+<map id="Mema::SpectrumAudioComponent" name="Mema::SpectrumAudioComponent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="149,174,393,201"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1AbstractAudioVisualizer.html" title="Base class for all audio&#45;data visualisation components in the Mema processor editor." alt="" coords="158,98,384,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,140,273,175,269,172,269,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,137,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,45,241,96,237,99,117,50"/>
+<area shape="rect" id="Node000004" href="$classMema_1_1ProcessorDataAnalyzer_1_1Listener.html" title=" " alt="" coords="160,5,382,50"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="273,64,273,99,269,96,269,68"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="405,14,500,42"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="412,47,301,100,299,95,407,49"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="MemaMo/MainComponent.h" name="MemaMo/MainComponent.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="417,5,622,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="282,266,388,294"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,35,423,54,404,67,388,83,363,124,348,170,340,214,337,253,333,250,335,214,343,168,358,121,384,79,401,63,421,50,466,32"/>
+<area shape="rect" id="Node000003" href="$MemaMoAppConfiguration_8h.html" title=" " alt="" coords="83,90,289,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="464,35,255,88,253,83,468,32"/>
+<area shape="rect" id="Node000006" href="$MemaClientMainComponentBase_8h.html" title=" " alt="" coords="398,81,640,126"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="521,31,522,66,517,64,518,36"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="568,182,764,210"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="580,31,621,49,639,63,655,79,666,100,671,123,672,168,668,165,666,124,661,102,650,83,636,67,618,54,580,36"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="716,90,829,117"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="560,31,721,84,715,85,560,36"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="212,115,250,139,287,172,312,212,329,253,324,251,308,214,283,175,247,143,212,120"/>
+<area shape="rect" id="Node000004" href="$MemaClientAppConfigurationBase_8h.html" title=" " alt="" coords="30,174,272,218"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="183,115,167,161,163,158,179,120"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,266,183,294"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="104,120,58,141,37,156,20,175,13,195,20,217,36,238,57,257,52,259,32,242,16,220,8,195,16,172,33,152,55,136,106,116"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="201,216,294,259,289,260,200,222"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="139,217,114,255,110,251,134,220"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="499,126,362,258,359,253,494,127"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="555,124,635,174,629,174,554,129"/>
+</map>

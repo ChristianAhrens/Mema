@@ -1,0 +1,8 @@
+<map id="Source/MemaProcessor/ProcessorAudioSignalData.h" name="Source/MemaProcessor/ProcessorAudioSignalData.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,214,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="56,174,163,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,48,76,86,72,106,73,125,92,161,86,161,68,126,66,105,71,84,91,53"/>
+<area shape="rect" id="Node000003" href="$AbstractProcessorData_8h.html" title=" " alt="" coords="83,98,264,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,48,156,85,151,86,126,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="164,125,133,164,129,160,160,127"/>
+</map>

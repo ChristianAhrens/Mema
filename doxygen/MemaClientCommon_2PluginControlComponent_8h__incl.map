@@ -1,0 +1,15 @@
+<map id="Source/MemaClientCommon/PluginControlComponent.h" name="Source/MemaClientCommon/PluginControlComponent.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="147,5,355,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="78,191,184,218"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,49,67,71,35,84,16,100,10,110,8,120,16,141,38,165,68,183,63,186,35,169,12,144,3,120,5,108,12,96,32,80,65,66,149,44"/>
+<area shape="rect" id="Node000003" href="$MemaClientControlComponentBase_8h.html" title=" " alt="" coords="260,98,482,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="280,48,333,88,328,88,279,53"/>
+<area shape="rect" id="Node000005" href="$MemaPluginParameterInfo_8h.html" title=" " alt="" coords="26,98,236,143"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="221,52,174,90,170,86,225,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="507,106,729,134"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="339,48,552,101,547,103,339,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="310,143,185,188,183,183,305,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="332,191,410,218"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="373,141,373,177,369,173,369,145"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="133,141,134,176,129,174,129,145"/>
+</map>

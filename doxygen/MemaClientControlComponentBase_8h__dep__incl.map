@@ -1,0 +1,30 @@
+<map id="Source/MemaClientCommon/MemaClientControlComponentBase.h" name="Source/MemaClientCommon/MemaClientControlComponentBase.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="499,5,769,50"/>
+<area shape="rect" id="Node000002" href="$MemaRe_2MainComponent_8h.html" title=" " alt="" coords="51,106,254,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="502,56,224,108,222,103,505,51"/>
+<area shape="rect" id="Node000005" href="$FaderbankControlComponent_8h.html" title=" " alt="" coords="278,98,504,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="559,57,450,100,448,95,564,55"/>
+<area shape="rect" id="Node000009" href="$MemaClientControlComponentBase_8cpp.html" title=" " alt="" coords="995,98,1280,143"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="769,51,1019,97,1014,98,769,56"/>
+<area shape="rect" id="Node000010" href="$PanningControlComponent_8h.html" title=" " alt="" coords="529,98,739,143"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="635,63,636,99,632,96,632,68"/>
+<area shape="rect" id="Node000012" href="$MemaClientCommon_2PluginControlComponent_8h.html" title=" " alt="" coords="764,98,971,143"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="704,53,814,97,809,98,704,59"/>
+<area shape="rect" id="Node000003" href="$MemaRe_2Main_8cpp.html" title=" " alt="" coords="5,199,148,227"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,148,89,200,85,197,134,144"/>
+<area shape="rect" id="Node000004" href="$MemaRe_2MainComponent_8cpp.html" title=" " alt="" coords="157,283,374,311"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="165,146,187,189,213,234,255,283,250,282,209,237,182,191,163,151"/>
+<area shape="rect" id="Node000006" href="$MemaReComponent_8h.html" title=" " alt="" coords="488,199,716,227"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="456,146,574,198,569,199,455,152"/>
+<area shape="rect" id="Node000008" href="$FaderbankControlComponent_8cpp.html" title=" " alt="" coords="222,191,464,235"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="375,155,356,192,353,189,371,158"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="536,231,320,285,319,280,531,231"/>
+<area shape="rect" id="Node000007" href="$MemaReComponent_8cpp.html" title=" " alt="" coords="480,283,724,311"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="604,241,604,285,600,281,600,245"/>
+<area shape="poly" id="edge11_Node000010_Node000006" title=" " alt="" coords="623,156,608,200,605,197,619,159"/>
+<area shape="rect" id="Node000011" href="$PanningControlComponent_8cpp.html" title=" " alt="" coords="740,191,965,235"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="700,146,803,190,798,190,700,152"/>
+<area shape="poly" id="edge14_Node000012_Node000006" title=" " alt="" coords="792,147,641,201,640,196,787,149"/>
+<area shape="rect" id="Node000013" href="$MemaClientCommon_2PluginControlComponent_8cpp.html" title=" " alt="" coords="989,191,1204,235"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="937,146,1044,190,1039,190,936,151"/>
+</map>

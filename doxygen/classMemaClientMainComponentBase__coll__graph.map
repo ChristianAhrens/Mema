@@ -1,0 +1,7 @@
+<map id="MemaClientMainComponentBase" name="MemaClientMainComponentBase">
+<area shape="rect" id="Node000001" title="Connection state machine (Discovering, Connecting, Monitoring) shared by the MainComponent of Mema...." alt="" coords="19,81,259,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,42,130,80,124,81,92,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="161,5,256,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,44,153,83,150,78,183,46"/>
+</map>

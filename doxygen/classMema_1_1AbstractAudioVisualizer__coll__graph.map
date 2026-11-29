@@ -1,0 +1,9 @@
+<map id="Mema::AbstractAudioVisualizer" name="Mema::AbstractAudioVisualizer">
+<area shape="rect" id="Node000001" title="Base class for all audio&#45;data visualisation components in the Mema processor editor." alt="" coords="158,98,384,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,137,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,45,241,96,237,99,117,50"/>
+<area shape="rect" id="Node000003" href="$classMema_1_1ProcessorDataAnalyzer_1_1Listener.html" title=" " alt="" coords="160,5,382,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,64,273,99,269,96,269,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="405,14,500,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="412,48,301,100,299,95,407,49"/>
+</map>

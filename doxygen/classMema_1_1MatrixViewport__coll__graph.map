@@ -1,0 +1,5 @@
+<map id="Mema::MatrixViewport" name="Mema::MatrixViewport">
+<area shape="rect" id="Node000001" title="juce::Viewport that reports changes of its visible area, used to keep the fixed input/output headers ..." alt="" coords="5,81,176,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="33,5,148,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,47,93,82,88,80,89,51"/>
+</map>

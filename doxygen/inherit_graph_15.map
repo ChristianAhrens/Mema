@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,120,33"/>
+<area shape="rect" id="Node000001" href="$classMema_1_1MatrixViewport.html" title="juce::Viewport that reports changes of its visible area, used to keep the fixed input/output headers ..." alt="" coords="168,5,338,33"/>
+<area shape="poly" id="edge110_Node000000_Node000001" title=" " alt="" coords="135,17,170,19,164,19,136,22"/>
+</map>

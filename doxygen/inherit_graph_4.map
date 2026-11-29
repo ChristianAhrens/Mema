@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,36,215,64"/>
+<area shape="rect" id="Node000001" href="$classMema_1_1InterprocessConnectionImpl.html" title="Client&#45;side TCP connection wrapper that forwards JUCE IPC events to std::function callbacks." alt="" coords="263,5,515,33"/>
+<area shape="poly" id="edge72_Node000000_Node000001" title=" " alt="" coords="229,34,265,33,260,34,230,39"/>
+<area shape="rect" id="Node000002" href="$classMemaClientMainComponentBase_1_1InterprocessConnectionImpl.html" title="Thin wrapper around juce::InterprocessConnection that forwards events via std::function callbacks." alt="" coords="269,57,508,102"/>
+<area shape="poly" id="edge73_Node000000_Node000002" title=" " alt="" coords="230,60,272,66,266,67,230,65"/>
+</map>

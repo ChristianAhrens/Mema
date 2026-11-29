@@ -1,0 +1,9 @@
+<map id="Mema::MemaUIComponent" name="Mema::MemaUIComponent">
+<area shape="rect" id="Node000001" title="Main UI shell for the Mema application — composes the processor editor, toolbar, load bars,..." alt="" coords="293,57,493,85"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="59,5,191,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,32,320,56,315,58,206,37"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="14,57,236,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="251,69,295,71,290,72,251,74"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,109,245,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,102,325,86,330,85,243,107"/>
+</map>

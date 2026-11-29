@@ -1,0 +1,5 @@
+<map id="Mema::PluginParameterInfosChangedMessage" name="Mema::PluginParameterInfosChangedMessage">
+<area shape="rect" id="Node000001" title="Internal JUCE message posted to the message thread when plugin parameter descriptors change." alt="" coords="5,81,215,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,5,167,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,47,112,81,108,79,108,51"/>
+</map>

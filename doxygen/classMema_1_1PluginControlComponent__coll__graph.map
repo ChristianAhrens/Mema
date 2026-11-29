@@ -1,0 +1,8 @@
+<map id="Mema::PluginControlComponent" name="Mema::PluginControlComponent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,157,238,184"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1MemaClientControlComponentBase.html" title="Abstract base for all Mema.Re client control panels." alt="" coords="64,81,368,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,118,140,159,137,154,185,119"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="56,5,187,33"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="84,44,69,61,55,82,52,92,53,102,63,122,81,140,101,156,96,156,77,144,59,125,48,104,47,92,50,80,65,58,87,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,40,202,80,197,81,150,45"/>
+</map>

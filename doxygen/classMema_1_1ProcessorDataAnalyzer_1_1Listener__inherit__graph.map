@@ -1,0 +1,17 @@
+<map id="Mema::ProcessorDataAnalyzer::Listener" name="Mema::ProcessorDataAnalyzer::Listener">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,128,227,172"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1AbstractAudioVisualizer.html" title="Base class for all audio&#45;data visualisation components in the Mema processor editor." alt="" coords="275,136,500,164"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,147,277,149,272,151,243,152"/>
+<area shape="rect" id="Node000003" href="$classMema_1_1InputControlComponent.html" title="Input&#45;channel control strip — shows level meters and mute buttons for all input channels." alt="" coords="563,5,788,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="416,124,474,83,510,61,547,43,588,33,583,35,549,48,512,66,477,87,419,129"/>
+<area shape="rect" id="Node000004" href="$classMema_1_1MeterbridgeComponent.html" title=" " alt="" coords="564,57,788,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="442,128,547,95,602,85,597,86,549,100,444,133"/>
+<area shape="rect" id="Node000005" href="$classMema_1_1OutputControlComponent.html" title="Output&#45;channel control strip — shows level meters and mute buttons for all output channels." alt="" coords="558,109,794,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="515,135,560,134,554,135,516,141"/>
+<area shape="rect" id="Node000006" href="$classMema_1_1SpectrumAudioComponent.html" title=" " alt="" coords="554,161,798,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="515,158,556,164,551,165,516,164"/>
+<area shape="rect" id="Node000007" href="$classMema_1_1TwoDFieldOutputComponent.html" title=" " alt="" coords="548,213,803,241"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="445,166,549,198,603,213,597,213,547,203,444,172"/>
+<area shape="rect" id="Node000008" href="$classMema_1_1WaveformAudioComponent.html" title=" " alt="" coords="551,265,800,293"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="419,171,477,212,549,250,588,265,583,264,547,255,475,216,417,176"/>
+</map>

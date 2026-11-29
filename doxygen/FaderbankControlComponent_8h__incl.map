@@ -1,0 +1,10 @@
+<map id="Source/MemaClientCommon/FaderbankControlComponent.h" name="Source/MemaClientCommon/FaderbankControlComponent.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,232,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="8,191,114,218"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,53,86,74,73,99,64,138,62,175,57,174,59,137,68,97,81,71,101,48"/>
+<area shape="rect" id="Node000003" href="$MemaClientControlComponentBase_8h.html" title=" " alt="" coords="82,98,304,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,48,169,86,163,87,136,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="161,143,96,185,93,180,156,144"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="154,191,232,218"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="195,141,195,176,191,174,191,145"/>
+</map>

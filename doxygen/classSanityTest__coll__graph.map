@@ -1,0 +1,6 @@
+<map id="SanityTest" name="SanityTest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="16,81,104,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,115,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,47,56,81,50,80,49,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="71,47,70,81,65,80,67,50"/>
+</map>

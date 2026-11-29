@@ -1,0 +1,7 @@
+<map id="Mema::ReinitIOCountMessage" name="Mema::ReinitIOCountMessage">
+<area shape="rect" id="Node000001" title="Instructs clients to tear down and rebuild their UI for a new channel count." alt="" coords="5,157,224,184"/>
+<area shape="rect" id="Node000002" href="$classMema_1_1SerializableMessage.html" title="Base class for all messages exchanged between Mema, Mema.Mo, and Mema.Re over TCP." alt="" coords="12,81,217,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,123,117,157,112,155,113,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="57,5,172,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,46,117,81,112,80,113,51"/>
+</map>

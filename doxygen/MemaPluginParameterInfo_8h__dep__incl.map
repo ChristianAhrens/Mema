@@ -1,0 +1,97 @@
+<map id="Source/MemaProcessor/MemaPluginParameterInfo.h" name="Source/MemaProcessor/MemaPluginParameterInfo.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1158,5,1368,50"/>
+<area shape="rect" id="Node000002" href="$MemaReComponent_8h.html" title=" " alt="" coords="1219,199,1448,227"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1290,60,1311,97,1327,153,1335,200,1330,197,1322,154,1306,99,1287,65"/>
+<area shape="rect" id="Node000005" href="$MemaClientCommon_2PluginControlComponent_8h.html" title=" " alt="" coords="1089,98,1296,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1239,61,1210,100,1207,96,1235,64"/>
+<area shape="rect" id="Node000007" href="$MemaCommanders_8h.html" title=" " alt="" coords="614,283,787,328"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="1185,55,1077,100,979,149,883,200,736,285,734,281,880,195,976,144,1075,96,1180,57"/>
+<area shape="rect" id="Node000017" href="$MemaMessages_8h.html" title=" " alt="" coords="1620,98,1794,143"/>
+<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="1383,51,1623,101,1617,102,1383,56"/>
+<area shape="rect" id="Node000020" href="$MemaProcessor_8h.html" title=" " alt="" coords="2368,191,2542,235"/>
+<area shape="poly" id="edge54_Node000001_Node000020" title=" " alt="" coords="1384,40,1806,95,2079,139,2350,188,2370,194,2365,194,2349,193,2078,144,1805,101,1384,46"/>
+<area shape="rect" id="Node000037" href="$MemaProcessorEditor_2PluginControlComponent_8h.html" title=" " alt="" coords="301,98,513,143"/>
+<area shape="poly" id="edge55_Node000001_Node000037" title=" " alt="" coords="1141,44,514,110,513,105,1144,39"/>
+<area shape="rect" id="Node000003" href="$MemaRe_2MainComponent_8cpp.html" title=" " alt="" coords="1225,292,1442,320"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1335,240,1336,293,1332,290,1332,244"/>
+<area shape="rect" id="Node000004" href="$MemaReComponent_8cpp.html" title=" " alt="" coords="1467,292,1710,320"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1385,230,1554,291,1549,291,1385,235"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="1239,149,1316,199,1311,198,1238,154"/>
+<area shape="rect" id="Node000006" href="$MemaClientCommon_2PluginControlComponent_8cpp.html" title=" " alt="" coords="981,191,1195,235"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="1159,152,1114,192,1112,188,1154,154"/>
+<area shape="rect" id="Node000008" href="$MemaCommanders_8cpp.html" title=" " alt="" coords="301,376,481,421"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="609,334,466,378,464,373,614,332"/>
+<area shape="rect" id="Node000009" href="$MemaProcessor_8cpp.html" title=" " alt="" coords="506,376,679,421"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="666,337,619,378,617,373,661,339"/>
+<area shape="rect" id="Node000010" href="$CrosspointsControlComponent_8h.html" title=" " alt="" coords="41,376,277,421"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="597,326,278,380,276,375,600,322"/>
+<area shape="rect" id="Node000013" href="$InputControlComponent_8h.html" title=" " alt="" coords="939,376,1150,421"/>
+<area shape="poly" id="edge13_Node000007_Node000013" title=" " alt="" coords="798,330,965,375,959,376,797,335"/>
+<area shape="rect" id="Node000015" href="$OutputControlComponent_8h.html" title=" " alt="" coords="703,376,914,421"/>
+<area shape="poly" id="edge16_Node000007_Node000015" title=" " alt="" coords="738,335,785,376,780,375,737,340"/>
+<area shape="rect" id="Node000011" href="$CrosspointsControlComponent_8cpp.html" title=" " alt="" coords="34,469,284,513"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="161,434,161,470,157,467,157,438"/>
+<area shape="rect" id="Node000012" href="$MemaProcessorEditor_8cpp.html" title=" " alt="" coords="387,469,598,513"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="254,423,415,467,410,469,253,428"/>
+<area shape="poly" id="edge15_Node000013_Node000012" title=" " alt="" coords="926,421,599,476,598,471,921,421"/>
+<area shape="rect" id="Node000014" href="$InputControlComponent_8cpp.html" title=" " alt="" coords="940,469,1151,513"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1047,434,1047,470,1043,467,1043,438"/>
+<area shape="poly" id="edge17_Node000015_Node000012" title=" " alt="" coords="721,425,568,471,567,466,716,426"/>
+<area shape="rect" id="Node000016" href="$OutputControlComponent_8cpp.html" title=" " alt="" coords="698,469,916,513"/>
+<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="810,434,809,470,805,467,806,438"/>
+<area shape="poly" id="edge22_Node000017_Node000003" title=" " alt="" coords="1612,147,1560,169,1512,193,1487,214,1462,237,1410,269,1363,294,1361,289,1408,265,1459,233,1483,210,1509,188,1558,164,1607,149"/>
+<area shape="poly" id="edge23_Node000017_Node000004" title=" " alt="" coords="1739,152,1753,172,1763,194,1766,216,1759,237,1741,257,1719,273,1670,294,1669,289,1716,268,1737,253,1754,234,1761,215,1758,195,1749,175,1737,157"/>
+<area shape="rect" id="Node000018" href="$MemaMo_2MainComponent_8cpp.html" title=" " alt="" coords="1523,199,1744,227"/>
+<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="1682,153,1646,201,1643,196,1678,156"/>
+<area shape="rect" id="Node000019" href="$MemaMoComponent_8cpp.html" title=" " alt="" coords="2453,477,2702,505"/>
+<area shape="poly" id="edge21_Node000017_Node000019" title=" " alt="" coords="1795,145,2188,266,2376,329,2443,355,2482,374,2511,398,2537,426,2572,478,2568,476,2533,430,2508,402,2479,378,2441,360,2374,334,2186,271,1794,150"/>
+<area shape="poly" id="edge24_Node000017_Node000020" title=" " alt="" coords="1809,127,2056,151,2350,188,2370,194,2365,194,2349,193,2055,156,1809,132"/>
+<area shape="poly" id="edge26_Node000020_Node000004" title=" " alt="" coords="2351,223,2072,249,1729,286,1671,294,1670,289,1728,281,2071,244,2356,222"/>
+<area shape="poly" id="edge30_Node000020_Node000009" title=" " alt="" coords="2350,217,2207,226,2039,238,1883,258,1820,271,1773,286,1758,296,1749,308,1739,320,1723,330,1678,345,1626,356,1503,370,1362,376,1212,376,918,371,792,372,691,379,680,380,679,375,691,373,792,366,918,366,1212,371,1362,371,1503,365,1625,351,1677,340,1720,326,1736,316,1745,304,1755,292,1771,281,1819,265,1882,252,2039,233,2207,221,2356,217"/>
+<area shape="poly" id="edge25_Node000020_Node000019" title=" " alt="" coords="2499,243,2518,261,2533,282,2557,335,2571,391,2578,441,2579,478,2575,475,2572,441,2565,392,2552,337,2529,285,2514,265,2497,248"/>
+<area shape="rect" id="Node000021" href="$HeadlessCLIMenu_8cpp.html" title=" " alt="" coords="2594,292,2806,320"/>
+<area shape="poly" id="edge27_Node000020_Node000021" title=" " alt="" coords="2528,238,2667,291,2662,291,2528,244"/>
+<area shape="rect" id="Node000022" href="$Source_2Main_8cpp.html" title=" " alt="" coords="2831,292,2959,320"/>
+<area shape="poly" id="edge28_Node000020_Node000022" title=" " alt="" coords="2557,229,2683,252,2820,281,2852,291,2847,291,2818,286,2682,257,2557,234"/>
+<area shape="rect" id="Node000023" href="$Mema_8cpp.html" title=" " alt="" coords="2381,292,2518,320"/>
+<area shape="poly" id="edge29_Node000020_Node000023" title=" " alt="" coords="2455,249,2452,293,2448,289,2451,253"/>
+<area shape="rect" id="Node000024" href="$AbstractAudioVisualizer_8h.html" title=" " alt="" coords="1784,283,1995,328"/>
+<area shape="poly" id="edge31_Node000020_Node000024" title=" " alt="" coords="2355,230,1996,290,1995,285,2350,231"/>
+<area shape="poly" id="edge46_Node000024_Node000013" title=" " alt="" coords="1771,327,1766,331,1598,347,1467,355,1336,362,1169,379,1151,381,1150,376,1168,373,1336,357,1467,349,1598,342,1765,325,1766,328"/>
+<area shape="poly" id="edge45_Node000024_Node000014" title=" " alt="" coords="1771,327,1766,331,1689,338,1623,339,1509,335,1455,335,1399,340,1336,354,1264,378,1247,388,1235,399,1224,410,1207,423,1156,449,1106,471,1105,465,1154,444,1204,418,1220,406,1232,395,1244,384,1262,374,1335,349,1398,335,1455,329,1509,329,1623,334,1689,332,1765,325,1766,328"/>
+<area shape="poly" id="edge53_Node000024_Node000015" title=" " alt="" coords="1771,327,1766,331,1638,343,1530,350,1346,354,1162,359,1054,366,927,379,915,380,914,375,927,373,1054,361,1162,353,1346,349,1530,344,1638,338,1765,325,1766,328"/>
+<area shape="poly" id="edge52_Node000024_Node000016" title=" " alt="" coords="1771,327,1766,331,1642,337,1482,341,1324,351,1258,362,1207,378,1193,388,1186,399,1177,412,1163,423,1073,443,917,473,916,467,1072,438,1160,418,1173,408,1181,396,1190,384,1204,374,1256,357,1323,346,1481,335,1642,332,1765,325,1766,328"/>
+<area shape="rect" id="Node000025" href="$SpectrumAudioComponent_8h.html" title=" " alt="" coords="2257,376,2469,421"/>
+<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="2011,327,2259,377,2254,377,2011,333"/>
+<area shape="rect" id="Node000027" href="$TwoDFieldMultisliderComponent_8h.html" title=" " alt="" coords="1510,376,1757,421"/>
+<area shape="poly" id="edge35_Node000024_Node000027" title=" " alt="" coords="1817,333,1695,378,1694,373,1812,334"/>
+<area shape="rect" id="Node000030" href="$TwoDFieldOutputComponent_8h.html" title=" " alt="" coords="2593,376,2815,421"/>
+<area shape="poly" id="edge38_Node000024_Node000030" title=" " alt="" coords="2011,318,2596,385,2590,385,2010,323"/>
+<area shape="rect" id="Node000032" href="$WaveformAudioComponent_8h.html" title=" " alt="" coords="1781,376,1998,421"/>
+<area shape="poly" id="edge41_Node000024_Node000032" title=" " alt="" coords="1891,342,1892,378,1888,374,1888,346"/>
+<area shape="rect" id="Node000034" href="$AbstractAudioVisualizer_8cpp.html" title=" " alt="" coords="2021,376,2233,421"/>
+<area shape="poly" id="edge44_Node000024_Node000034" title=" " alt="" coords="1961,331,2073,376,2068,375,1960,337"/>
+<area shape="rect" id="Node000035" href="$MeterbridgeComponent_8h.html" title=" " alt="" coords="1275,376,1486,421"/>
+<area shape="poly" id="edge47_Node000024_Node000035" title=" " alt="" coords="1772,328,1498,379,1487,381,1486,375,1497,373,1766,328"/>
+<area shape="poly" id="edge33_Node000025_Node000019" title=" " alt="" coords="2429,424,2549,477,2544,476,2428,430"/>
+<area shape="rect" id="Node000026" href="$SpectrumAudioComponent_8cpp.html" title=" " alt="" coords="2203,469,2429,513"/>
+<area shape="poly" id="edge34_Node000025_Node000026" title=" " alt="" coords="2347,433,2329,471,2326,466,2343,436"/>
+<area shape="rect" id="Node000028" href="$PanningControlComponent_8cpp.html" title=" " alt="" coords="1412,469,1637,513"/>
+<area shape="poly" id="edge36_Node000027_Node000028" title=" " alt="" coords="1599,430,1551,471,1549,466,1594,431"/>
+<area shape="rect" id="Node000029" href="$TwoDFieldMultisliderComponent_8cpp.html" title=" " alt="" coords="1661,469,1923,513"/>
+<area shape="poly" id="edge37_Node000027_Node000029" title=" " alt="" coords="1685,426,1757,469,1752,468,1684,431"/>
+<area shape="poly" id="edge39_Node000030_Node000019" title=" " alt="" coords="2665,429,2597,479,2595,474,2660,430"/>
+<area shape="rect" id="Node000031" href="$TwoDFieldOutputComponent_8cpp.html" title=" " alt="" coords="2727,469,2964,513"/>
+<area shape="poly" id="edge40_Node000030_Node000031" title=" " alt="" coords="2752,427,2815,469,2809,468,2750,432"/>
+<area shape="poly" id="edge42_Node000032_Node000019" title=" " alt="" coords="2013,418,2229,443,2442,466,2499,477,2494,476,2441,471,2228,448,2013,424"/>
+<area shape="rect" id="Node000033" href="$WaveformAudioComponent_8cpp.html" title=" " alt="" coords="1947,469,2179,513"/>
+<area shape="poly" id="edge43_Node000032_Node000033" title=" " alt="" coords="1945,426,2024,469,2019,468,1944,431"/>
+<area shape="poly" id="edge49_Node000035_Node000014" title=" " alt="" coords="1288,425,1126,471,1125,466,1283,426"/>
+<area shape="poly" id="edge51_Node000035_Node000016" title=" " alt="" coords="1262,417,929,471,917,473,916,468,928,466,1257,418"/>
+<area shape="poly" id="edge48_Node000035_Node000019" title=" " alt="" coords="1501,418,1644,432,1766,439,1973,444,2179,447,2300,454,2442,466,2504,477,2499,476,2441,471,2300,459,2179,453,1973,449,1766,445,1644,437,1501,424"/>
+<area shape="rect" id="Node000036" href="$MeterbridgeComponent_8cpp.html" title=" " alt="" coords="1176,469,1387,513"/>
+<area shape="poly" id="edge50_Node000035_Node000036" title=" " alt="" coords="1348,430,1306,471,1304,466,1343,432"/>
+<area shape="poly" id="edge56_Node000037_Node000012" title=" " alt="" coords="319,150,203,196,141,226,85,260,41,296,25,316,14,335,9,356,9,376,17,397,31,419,72,430,163,445,387,475,385,480,162,451,71,436,28,423,12,400,4,377,4,355,9,333,21,313,38,293,82,255,138,221,200,191,323,146"/>
+<area shape="rect" id="Node000038" href="$MemaProcessorEditor_2PluginControlComponent_8cpp.html" title=" " alt="" coords="300,191,514,235"/>
+<area shape="poly" id="edge57_Node000037_Node000038" title=" " alt="" coords="408,156,409,192,404,189,406,161"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Mema::ProcessorDataAnalyzer" name="Mema::ProcessorDataAnalyzer">
+<area shape="rect" id="Node000001" title="Analyses a stream of audio buffers and broadcasts level and spectrum data to registered listeners." alt="" coords="5,81,227,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,5,163,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,47,118,82,114,79,114,51"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="MainComponent" name="MainComponent">
+<area shape="rect" id="Node000001" title="Top&#45;level application component for Mema.Mo (MenubarMatrixMonitor)." alt="" coords="472,125,600,153"/>
+<area shape="rect" id="Node000002" href="$classMemaClientMainComponentBase.html" title="Connection state machine (Discovering, Connecting, Monitoring) shared by the MainComponent of Mema...." alt="" coords="185,31,424,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,60,425,79,467,100,505,125,499,125,464,105,423,84,356,65"/>
+<area shape="poly" id="edge6_Node000001_Node000002" title=" " alt="" coords="439,62,491,93,528,125,523,125,488,97,438,67"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,137,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,26,187,30,182,33,153,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="24,57,118,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="132,62,186,56,182,60,135,66"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="207,82,402,127"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="416,119,474,129,469,130,417,124"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="207,152,402,196"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="416,154,474,148,469,150,417,160"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="209,221,400,266"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="407,213,423,206,473,179,513,155,518,152,476,183,425,211,409,218"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="209,290,400,335"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="413,281,422,276,457,246,487,212,525,155,530,152,491,215,461,250,426,280,415,286"/>
+</map>
