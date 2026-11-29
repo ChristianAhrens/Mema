@@ -26,6 +26,25 @@ namespace Mema
 
 //#define PAINTINGHELPER
 
+namespace
+{
+/** The rings of the level scale in 0..1 of the radius with their labels, the same ticks as the meterbridge (without 0). */
+std::vector<std::pair<float, juce::String>> getRingTicks(bool usesValuesInDB)
+{
+    std::vector<std::pair<float, juce::String>> ticks;
+    if (usesValuesInDB)
+    {
+        const auto mindB = static_cast<float>(Mema::ProcessorDataAnalyzer::getGlobalMindB());
+        const auto maxdB = static_cast<float>(Mema::ProcessorDataAnalyzer::getGlobalMaxdB());
+        for (auto dB : { -6, -12, -24, -48 })
+            ticks.push_back({ (static_cast<float>(dB) - mindB) / (maxdB - mindB), juce::String(dB) });
+    }
+    else
+        ticks.push_back({ 0.5f, "0.5" });
+    return ticks;
+}
+}
+
 //==============================================================================
 TwoDFieldOutputComponent::TwoDFieldOutputComponent()
     : JUCEAppBasics::TwoDFieldBase(), AbstractAudioVisualizer()
@@ -37,12 +56,26 @@ TwoDFieldOutputComponent::~TwoDFieldOutputComponent()
 {
 }
 
+void TwoDFieldOutputComponent::setRoundedCorners(bool roundedCorners)
+{
+    m_roundedCorners = roundedCorners;
+    repaint();
+}
+
 void TwoDFieldOutputComponent::paint (juce::Graphics& g)
 {
     AbstractAudioVisualizer::paint(g);
 
     // (Our component is opaque, so we must completely fill the background with a solid colour)
-    g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+    if (m_roundedCorners)
+    {
+        // the box is a surface with rounded corners, the corners show the gap colour of the parent
+        g.fillAll(getLookAndFeel().findColour(juce::Slider::backgroundColourId));
+        g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+        g.fillRoundedRectangle(getLocalBounds().toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+    }
+    else
+        g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
 
     // paint the level indications where applicable
     if (!m_positionedChannelsArea.isEmpty())
@@ -51,16 +84,6 @@ void TwoDFieldOutputComponent::paint (juce::Graphics& g)
         paintCircularLevelIndication(g, m_positionedHeightChannelsArea, m_channelHeightLevelMaxPoints, m_clockwiseOrderedHeightChannelTypes);
     if (!m_directionlessChannelsArea.isEmpty())
         paintLevelMeterIndication(g, m_directionlessChannelsArea, m_directionLessChannelTypes);
-
-    // draw dBFS
-    g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
-    g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
-    juce::String rangeText;
-    if (getUsesValuesInDB())
-        rangeText = juce::String(ProcessorDataAnalyzer::getGlobalMindB()) + " ... " + juce::String(ProcessorDataAnalyzer::getGlobalMaxdB()) + " dBFS";
-    else
-        rangeText = "0 ... 1";
-    g.drawText(rangeText, getLocalBounds(), juce::Justification::topRight, true);
 }
 
 void TwoDFieldOutputComponent::paintCircularLevelIndication(juce::Graphics& g, const juce::Rectangle<float>& circleArea, const std::map<int, juce::Point<float>>& channelLevelMaxPoints, const juce::Array<juce::AudioChannelSet::ChannelType>& channelsToPaint)
@@ -73,6 +96,17 @@ void TwoDFieldOutputComponent::paintCircularLevelIndication(juce::Graphics& g, c
     // fill circle background
     g.setColour(getLookAndFeel().findColour(juce::Slider::backgroundColourId));
     g.fillEllipse(circleArea);
+
+    // level scale: faint rings at the ticks of the meterbridge, the outer circle is the maximum level
+    const auto ringTicks = getRingTicks(getUsesValuesInDB());
+    {
+        const auto lineColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId);
+        const auto centre = circleArea.getCentre();
+        const auto radius = 0.5f * circleArea.getWidth();
+        g.setColour(lineColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
+        for (const auto& tick : ringTicks)
+            g.drawEllipse(juce::Rectangle<float>(2.0f * radius * tick.first, 2.0f * radius * tick.first).withCentre(centre), 1.0f);
+    }
 
 #if defined DEBUG && defined PAINTINGHELPER
     g.setColour(juce::Colours::red);
@@ -198,8 +232,28 @@ void TwoDFieldOutputComponent::paintCircularLevelIndication(juce::Graphics& g, c
     // paint rms values as line
     paintLevelMeterLines(centerToMaxVectors, meterWidthOffsetVectors, rmsLevels, g, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId), false);
 
-    // draw a simple circle surrounding
-    g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
+    // ring labels on top of the level shapes, only where there is room for them
+    {
+        const auto centre = circleArea.getCentre();
+        const auto radius = 0.5f * circleArea.getWidth();
+        const auto ringLabelFontHeight = juce::jlimit(JUCEAppBasics::Theme::Type::visuCaption, 14.0f, 0.03f * circleArea.getWidth());
+        const auto labelHeight = ringLabelFontHeight + 2.0f;
+        g.setFont(ringLabelFontHeight);
+        g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
+        auto lastLabelY = circleArea.getY() - labelHeight;
+        for (const auto& tick : ringTicks)
+        {
+            const auto labelY = centre.getY() - radius * tick.first;
+            if (labelY - lastLabelY >= labelHeight)
+            {
+                g.drawText(tick.second, juce::Rectangle<float>(centre.getX() + 3.0f, labelY, 28.0f, labelHeight), juce::Justification::centredLeft);
+                lastLabelY = labelY;
+            }
+        }
+    }
+
+    // draw a simple circle surrounding, neutral so that the level shapes are the brightest part of the field
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
     g.drawEllipse(circleArea, 1);
 
     // draw dashed field dimension indication lines
@@ -208,7 +262,8 @@ void TwoDFieldOutputComponent::paintCircularLevelIndication(juce::Graphics& g, c
         if (0 < channelLevelMaxPoints.count(channelType))
             g.drawDashedLine(juce::Line<float>(channelLevelMaxPoints.at(channelType), circleCenter), dparam, 2);
 
-    // draw channelType naming legend
+    // draw channelType naming legend, growing with the circle so that it stays readable in large windows
+    g.setFont(juce::jlimit(JUCEAppBasics::Theme::Type::body, 22.0f, 0.045f * circleArea.getWidth()));
     g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
     for (auto const& channelType : channelsToPaint)
     {
@@ -298,7 +353,7 @@ void TwoDFieldOutputComponent::paintLevelMeterIndication(juce::Graphics& g, cons
     }
 
     // draw a simple baseline
-    g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId));
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
     g.drawLine(juce::Line<float>(levelMeterArea.getX(), visuAreaOrigY, levelMeterArea.getX() + visuArea.getWidth(), visuAreaOrigY));
 }
 
@@ -367,6 +422,28 @@ void TwoDFieldOutputComponent::resized()
         m_positionedChannelsArea.reduce(margin, margin);
         m_positionedChannelsArea.removeFromLeft(width * (3.4f / 13.0f));
         m_positionedChannelsArea.removeFromTop(height * (1.4f / 10.0f));
+    }
+
+    // the fields are circles: the largest circle that fits the slot, centred in it
+    auto squareInSlot = [](juce::Rectangle<float> slot) {
+        if (slot.isEmpty())
+            return slot;
+        const auto side = juce::jmin(slot.getWidth(), slot.getHeight());
+        return slot.withSizeKeepingCentre(side, side);
+    };
+    m_positionedChannelsArea = squareInSlot(m_positionedChannelsArea);
+    m_positionedHeightChannelsArea = squareInSlot(m_positionedHeightChannelsArea);
+
+    // the channel names sit outside the rim: when the two circles come closer than the names need, both shrink around their centres
+    if (!m_positionedChannelsArea.isEmpty() && !m_positionedHeightChannelsArea.isEmpty())
+    {
+        const auto legendFontHeight = juce::jlimit(JUCEAppBasics::Theme::Type::body, 22.0f, 0.045f * juce::jmax(m_positionedChannelsArea.getWidth(), m_positionedHeightChannelsArea.getWidth()));
+        const auto legendClearance = legendFontHeight + 6.0f;
+        const auto radiusSum = 0.5f * (m_positionedChannelsArea.getWidth() + m_positionedHeightChannelsArea.getWidth());
+        const auto distance = m_positionedChannelsArea.getCentre().getDistanceFrom(m_positionedHeightChannelsArea.getCentre());
+        const auto scale = juce::jlimit(0.5f, 1.0f, (distance - 2.0f * legendClearance) / radiusSum);
+        m_positionedChannelsArea = m_positionedChannelsArea.withSizeKeepingCentre(scale * m_positionedChannelsArea.getWidth(), scale * m_positionedChannelsArea.getHeight());
+        m_positionedHeightChannelsArea = m_positionedHeightChannelsArea.withSizeKeepingCentre(scale * m_positionedHeightChannelsArea.getWidth(), scale * m_positionedHeightChannelsArea.getHeight());
     }
 
     for (auto const& channelType : m_clockwiseOrderedChannelTypes)

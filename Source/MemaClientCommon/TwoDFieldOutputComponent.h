@@ -37,12 +37,17 @@ public:
 
     //==============================================================================
     void paint (Graphics&) override;
+
+    /** Draws the box as a surface with rounded corners that show the parent's gap colour. */
+    void setRoundedCorners(bool roundedCorners);
     void resized() override;
     
     //==============================================================================
     void processingDataChanged(AbstractProcessorData *data) override;
 
 private:
+    bool m_roundedCorners = false;
+
     //==============================================================================
     void paintCircularLevelIndication(juce::Graphics& g, const juce::Rectangle<float>& circleArea, const std::map<int, juce::Point<float>>& channelLevelMaxPoints, const juce::Array<juce::AudioChannelSet::ChannelType>& channelsToPaint);
     void paintLevelMeterIndication(juce::Graphics& g, const juce::Rectangle<float>& levelMeterArea, const juce::Array<juce::AudioChannelSet::ChannelType>& channelsToPaint);

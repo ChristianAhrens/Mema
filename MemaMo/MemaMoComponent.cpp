@@ -322,6 +322,14 @@ void MemaMoComponent::paint(Graphics &g)
 
 void MemaMoComponent::resized()
 {
+    // the visualisations are boxes with rounded corners
+    if (m_inputMeteringComponent)
+        m_inputMeteringComponent->setRoundedCorners(true);
+    if (m_outputMeteringComponent)
+        m_outputMeteringComponent->setRoundedCorners(true);
+    if (m_outputFieldComponent)
+        m_outputFieldComponent->setRoundedCorners(true);
+
     if (m_inputMeteringComponent && m_outputFieldComponent)
     {
         auto margin = 8;
