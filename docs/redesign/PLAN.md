@@ -1,8 +1,32 @@
 # App redesign: plan for the next stage
 
-Status: draft for discussion, 2026-11-28. Written at the end of the "Stage 2" redesign (Mema 0.12.0, Umsci 0.6.4) so that a new working session can pick up without the history of the previous one.
+Status: updated 2026-11-29 (see section 0 for what is built). Originally a draft of 2026-11-28. Written at the end of the "Stage 2" redesign (Mema 0.12.0, Umsci 0.6.4) so that a new working session can pick up without the history of the previous one.
 
 Scope: Mema (menu bar app and its UI), Mema.Mo, Mema.Re (all in this repository) and Umsci (repository `../Umsci`), plus the shared library JUCE-AppBasics (submodule `submodules/JUCE-AppBasics` in both repositories).
+
+## 0. Built state (2026-11-29)
+
+The component redesign inside the existing layouts (decision in `DIRECTION.md`) is implemented and merged into `develop` in Mema and Umsci; nothing of it is pushed or released yet. AppBasics carries it on `feature/RedesignSupport`.
+
+| Stage | State |
+|---|---|
+| R0 direction | answered, `DIRECTION.md` |
+| R1 tokens | built: radius, spacing, alpha, type tokens and the new colour roles (`Surface*`, `StateTextOnAccent`, `Metering*`), pinned in `ThemeGoldenValuesTest` |
+| R2 building blocks | built and shown in the ThemeGallery: buttons, mute, icon button, sliders, combo box, tick box, scroll bar, popup menu, text editor (also in alert windows), tabs, tree view, toolbar plate |
+| R3 apps | built for Mema, Mema.Mo (meter bridge, 2D fields, waveform, spectrum), Mema.Re (matrix, panning, header plate), the discover view and Umsci (plate, panels, scene helpers); checked live in Dark and Light and with the accents |
+| R4 verification | `docs/redesign/VERIFICATION.md`, `Tests/CMakeLists.txt`, `Tools/PaintBenchmark`, `Tools/ThemeSheet` |
+
+Still open:
+
+- Push order: AppBasics first (`feature/RedesignSupport`, then `master`), then Mema and Umsci, so that the submodule pointers resolve.
+- Windows and Linux were not built locally; the CI run after the push is the first check there.
+- Paint cost on the Raspberry Pi 5 is not measured. Run `Tools/PaintBenchmark` with `BENCH_SOFTWARE_RENDERER=1` on the old and the new tree.
+- Dialogs (connection, custom parameter, external control, upmix settings) were not looked at in the running apps.
+- At very small Umsci window sizes the toolbar plate covers the top of the first panel handle (the overlap existed before the redesign).
+- Parked ideas: value label while dragging a slider, more room in alert windows, evaluating CMake instead of Projucer.
+- Lime accent in the Light palette has low contrast (limit of the colour itself).
+
+Sections 1 to 5 below are the original text and describe the situation before this work.
 
 ## 1. Where we are
 
