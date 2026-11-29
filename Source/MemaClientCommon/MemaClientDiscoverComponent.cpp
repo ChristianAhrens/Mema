@@ -32,6 +32,8 @@ MemaClientDiscoverComponent::MemaClientDiscoverComponent()
 
     m_discoveredTopologyTreeView = std::make_unique<JUCEAppBasics::ServiceTopologyTreeView>(true);
     m_discoveredTopologyTreeView->setDefaultOpenness(true);
+    m_discoveredTopologyTreeView->setColour(juce::TreeView::ColourIds::backgroundColourId, juce::Colours::transparentBlack); // the box behind it is painted by this component
+    m_discoveredTopologyTreeView->onSelectionChanged = [this]() { updateSelectServiceButton(); };
     addAndMakeVisible(m_discoveredTopologyTreeView.get());
 
     m_selectServiceButton = std::make_unique<juce::TextButton>("Join session", "Join the selected Mema session.");
@@ -44,6 +46,7 @@ MemaClientDiscoverComponent::MemaClientDiscoverComponent()
         }
     };
     addAndMakeVisible(m_selectServiceButton.get());
+    updateSelectServiceButton();
 }
 
 MemaClientDiscoverComponent::~MemaClientDiscoverComponent()
@@ -53,6 +56,40 @@ MemaClientDiscoverComponent::~MemaClientDiscoverComponent()
 void MemaClientDiscoverComponent::paint(Graphics &g)
 {
     g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::ColourIds::backgroundColourId));
+
+    // the tree sits in a recessed box with rounded corners
+    g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId));
+    g.fillRoundedRectangle(getTreeBoxBounds().toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+}
+
+juce::Rectangle<int> MemaClientDiscoverComponent::getTreeBoxBounds() const
+{
+    return m_discoveredTopologyTreeView ? m_discoveredTopologyTreeView->getBounds().expanded(JUCEAppBasics::Theme::Space::s) : juce::Rectangle<int>();
+}
+
+void MemaClientDiscoverComponent::updateSelectServiceButton()
+{
+    if (!m_selectServiceButton)
+        return;
+
+    auto joinable = false;
+    if (m_discoveredTopologyTreeView)
+        if (auto item = dynamic_cast<JUCEAppBasics::MasterServiceTreeViewItem*>(m_discoveredTopologyTreeView->getSelectedItem(0)))
+            joinable = item->canBeSelected();
+
+    m_selectServiceButton->setEnabled(joinable);
+
+    // the primary action of the view: filled with the accent while there is something to join, the normal disabled button otherwise
+    if (joinable)
+    {
+        m_selectServiceButton->setColour(juce::TextButton::ColourIds::buttonColourId, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringRmsColourId));
+        m_selectServiceButton->setColour(juce::TextButton::ColourIds::textColourOffId, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::StateTextOnAccentColourId));
+    }
+    else
+    {
+        m_selectServiceButton->removeColour(juce::TextButton::ColourIds::buttonColourId);
+        m_selectServiceButton->removeColour(juce::TextButton::ColourIds::textColourOffId);
+    }
 }
 
 void MemaClientDiscoverComponent::resized()
@@ -83,14 +120,18 @@ void MemaClientDiscoverComponent::resized()
     if (m_discoveredTopologyLabel)
         m_discoveredTopologyLabel->setBounds(bounds.removeFromTop(labelHeight));
     if (m_discoveredTopologyTreeView)
-        m_discoveredTopologyTreeView->setBounds(bounds);
+        m_discoveredTopologyTreeView->setBounds(bounds.reduced(JUCEAppBasics::Theme::Space::s));
 }
 
 void MemaClientDiscoverComponent::lookAndFeelChanged()
 {
-    getLookAndFeel().setColour(
-        TreeView::ColourIds::selectedItemBackgroundColourId, 
-        getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringRmsColourId));
+    if (m_discoveredTopologyTreeView)
+    {
+        m_discoveredTopologyTreeView->setColour(juce::TreeView::ColourIds::linesColourId, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
+    }
+    if (m_discoveredTopologyLabel)
+        m_discoveredTopologyLabel->setColour(juce::Label::ColourIds::textColourId, getLookAndFeel().findColour(juce::TextButton::ColourIds::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
+    updateSelectServiceButton();
 }
 
 void MemaClientDiscoverComponent::resetServices()

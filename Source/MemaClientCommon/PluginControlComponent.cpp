@@ -136,6 +136,13 @@ PluginControlComponent::~PluginControlComponent()
 void PluginControlComponent::paint(juce::Graphics& g)
 {
     g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+
+    // the header controls sit on one plate
+    if (!m_headerPlateBounds.isEmpty())
+    {
+        g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfacePlateColourId));
+        g.fillRoundedRectangle(m_headerPlateBounds.toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+    }
 }
 
 void PluginControlComponent::resized()
@@ -163,16 +170,18 @@ void PluginControlComponent::resized()
         auto groupBounds = juce::Rectangle<int>(groupX, headerRow.getY(),
                                                 juce::jmin(groupWidth, headerRow.getWidth()),
                                                 headerRow.getHeight());
+        m_headerPlateBounds = groupBounds.reduced(0, 0);
 
         if (enableVisible)
-            m_enableButton->setBounds(groupBounds.removeFromLeft(enableBtnWidth).reduced(2));
+            m_enableButton->setBounds(groupBounds.removeFromLeft(enableBtnWidth).reduced(JUCEAppBasics::Theme::Space::xs));
         if (prePostVisible)
-            m_prePostButton->setBounds(groupBounds.removeFromLeft(prePostBtnWidth).reduced(2));
+            m_prePostButton->setBounds(groupBounds.removeFromLeft(prePostBtnWidth).reduced(JUCEAppBasics::Theme::Space::xs));
         if (m_pluginNameLabel)
             m_pluginNameLabel->setBounds(groupBounds);
     }
     else
     {
+        m_headerPlateBounds = {};
         if (m_pluginNameLabel)
             m_pluginNameLabel->setBounds(headerRow);
     }

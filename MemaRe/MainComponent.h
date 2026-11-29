@@ -26,6 +26,7 @@
 #include "MemaClientCommon/MemaClientMainComponentBase.h"
 
 #include <ServiceTopologyManager.h>
+#include <ToolbarPlate.h>
 
 
 class MemaReComponent;
@@ -152,6 +153,7 @@ private:
 
     std::unique_ptr<juce::DrawableButton>           m_disconnectButton;         ///< Button to drop the current TCP connection and return to Discovering.
 
+    JUCEAppBasics::ToolbarPlate                     m_toolbarPlate;             ///< Surface behind the toolbar buttons.
     std::unique_ptr<juce::DrawableButton>           m_aboutButton;              ///< Button that shows the about popup.
     std::unique_ptr<JUCEAppBasics::AboutComponent>                 m_aboutComponent;           ///< The about popup component.
 

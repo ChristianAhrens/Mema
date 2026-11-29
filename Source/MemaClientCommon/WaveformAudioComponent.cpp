@@ -35,8 +35,9 @@ public:
         : juce::AudioVisualiserComponent(initialNumChannels) {};
     virtual ~CustomPaintingAudioVisualiserComponent() = default;
 
-    void setColours(juce::Colour tc,  juce::Colour bc, juce::Colour wc)
+    void setColours(juce::Colour tc,  juce::Colour bc, juce::Colour wc, juce::Colour lc = juce::Colours::transparentBlack)
     {
+        m_lineColour = lc;
         m_trackColour = tc;
         m_waveformColour = wc;
         
@@ -52,8 +53,11 @@ public:
 
         area.reduce(margin, margin);
 
+        // the strip is a recessed box with rounded corners and a faint centre line
         g.setColour(m_trackColour);
-        g.fillRect(area);
+        g.fillRoundedRectangle(area, static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+        g.setColour(m_lineColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
+        g.drawHorizontalLine(juce::roundToInt(area.getCentreY()), area.getX() + 4.0f, area.getRight() - 4.0f);
 
         juce::Path p;
         getChannelAsPath(p, levels, numLevels, nextSample);
@@ -66,6 +70,7 @@ public:
 
 private:
     juce::Colour m_trackColour = juce::Colours::white;
+    juce::Colour m_lineColour = juce::Colours::transparentBlack;
     juce::Colour m_waveformColour = juce::Colours::grey;
 };
 
@@ -120,10 +125,14 @@ void WaveformAudioComponent::paint(Graphics& g)
     if (m_numVisibleChannels > 0)
     {
         g.setFont(JUCEAppBasics::Theme::Type::body);
-        g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOnId));
+        const auto textColour = getLookAndFeel().findColour(juce::TextButton::textColourOnId);
         auto singleWaveformHeight = legendArea.getHeight() / m_numVisibleChannels;
         for (int i = 1; i <= m_numVisibleChannels; ++i)
+        {
+            const auto hasSignal = static_cast<size_t>(i) <= m_channelHasSignal.size() && m_channelHasSignal[static_cast<size_t>(i - 1)];
+            g.setColour(hasSignal ? textColour : textColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
             g.drawText(juce::String(i), legendArea.removeFromTop(singleWaveformHeight), juce::Justification::centred, true);
+        }
     }
 }
 
@@ -149,7 +158,8 @@ void WaveformAudioComponent::lookAndFeelChanged()
         m_waveformsComponent->setColours(
             getLookAndFeel().findColour(juce::Slider::backgroundColourId),
             getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId),
-            getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringRmsColourId));
+            getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringRmsColourId),
+            getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId));
 
     auto chNumSelButtonDrawable = juce::Drawable::createFromSVGString(BinaryData::waves24px_svg);
     chNumSelButtonDrawable->replaceColour(juce::Colours::black, getLookAndFeel().findColour(juce::TextButton::ColourIds::textColourOnId));
@@ -180,6 +190,21 @@ void WaveformAudioComponent::processingDataChanged(AbstractProcessorData* data)
             {
                 m_waveformsComponent->pushBuffer(*sd);
             }
+
+            // the channel numbers are muted while a channel is silent
+            auto changed = false;
+            m_channelHasSignal.resize(static_cast<size_t>(sd->getNumChannels()), false);
+            for (int ch = 0; ch < sd->getNumChannels(); ++ch)
+            {
+                const auto hasSignal = sd->getMagnitude(ch, 0, sd->getNumSamples()) > 0.0001f;
+                if (hasSignal != m_channelHasSignal[static_cast<size_t>(ch)])
+                {
+                    m_channelHasSignal[static_cast<size_t>(ch)] = hasSignal;
+                    changed = true;
+                }
+            }
+            if (changed)
+                repaint();
         }
         else
             break;
