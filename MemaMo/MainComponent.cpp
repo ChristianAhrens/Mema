@@ -157,6 +157,7 @@ MainComponent::MainComponent()
     addAndMakeVisible(m_connectingComponent.get());
 
     m_aboutComponent = std::make_unique<JUCEAppBasics::AboutComponent>(BinaryData::MemaMoRect_png, BinaryData::MemaMoRect_pngSize, "https://christianahrens.github.io/Mema");
+    addAndMakeVisible(m_toolbarPlate);
     m_aboutButton = std::make_unique<juce::DrawableButton>("About", juce::DrawableButton::ButtonStyle::ImageFitted);
     m_aboutButton->setTooltip(juce::String("About ") + juce::JUCEApplication::getInstance()->getApplicationName());
     m_aboutButton->onClick = [this] {
@@ -260,6 +261,7 @@ MainComponent::MainComponent()
 
     if (juce::JUCEApplication::getInstance()->getCommandLineParameters().contains("--noconfigui"))
     {
+        m_toolbarPlate.setVisible(false);
         m_aboutButton->setVisible(false);
         m_settingsButton->setVisible(false);
         m_disconnectButton->setVisible(false);
@@ -343,6 +345,7 @@ void MainComponent::resized()
         m_aboutButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
         m_settingsButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
         m_disconnectButton->setBounds(safeBounds.removeFromTop(JUCEAppBasics::Theme::Size::toolbarRow).removeFromLeft(JUCEAppBasics::Theme::Size::toolbarIcon).removeFromBottom(JUCEAppBasics::Theme::Size::toolbarIcon));
+        m_toolbarPlate.fitTo({ m_aboutButton.get(), m_settingsButton.get(), m_disconnectButton.get() });
     }
 }
 

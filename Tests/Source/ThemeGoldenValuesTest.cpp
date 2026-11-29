@@ -212,6 +212,8 @@ public:
             expect (laf.findColour (JUCEAppBasics::CustomLookAndFeel::SurfaceGapColourId) == laf.findColour (juce::LookAndFeel_V4::ColourScheme::defaultFill));
             expect (laf.findColour (JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId)
                 == laf.findColour (juce::ResizableWindow::ColourIds::backgroundColourId).interpolatedWith (laf.findColour (juce::LookAndFeel_V4::ColourScheme::defaultText), 0.45f));
+            expect (laf.findColour (JUCEAppBasics::CustomLookAndFeel::SurfacePlateColourId)
+                == laf.findColour (juce::ResizableWindow::ColourIds::backgroundColourId).interpolatedWith (laf.findColour (juce::LookAndFeel_V4::ColourScheme::defaultText), 0.1f).withAlpha (JUCEAppBasics::Theme::Alpha::panel));
             expect (laf.findColour (JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId) == laf.findColour (juce::ResizableWindow::ColourIds::backgroundColourId).darker (0.3f));
             // text on accent: black on laser, white on the other accents, in both palettes
             for (auto i = 0; i < JUCEAppBasics::Theme::numAccentColours; ++i)
@@ -243,13 +245,14 @@ public:
         {
             namespace T = JUCEAppBasics::Theme;
             expect (T::Type::visuCaption == 9.0f && T::Type::compact == 13.0f && T::Type::visuLegend == 12.0f && T::Type::body == 14.0f);
-            expect (T::Type::menu == 17.0f && T::Type::dialogBody == 16.0f && T::Type::dialogTitle == 18.0f && T::Type::heading == 25.0f);
+            expect (T::Type::menu == 16.0f && T::Type::dialogBody == 16.0f && T::Type::dialogTitle == 18.0f && T::Type::heading == 25.0f);
             expect (T::Size::toolbarIcon == 30 && T::Size::toolbarIconCompact == 26 && T::Size::toolbarRow == 35);
             expect (T::Size::iconInset == 3 && T::Size::hairline == 1 && T::Size::strongLine == 2 && T::Size::calloutRadius == 8 && T::Size::treeIndent == 15);
             expect (T::Size::controlRadius == 3 && T::Size::plateRadius == 6);
             expect (T::Space::xs == 2 && T::Space::s == 4 && T::Space::m == 8 && T::Space::l == 12 && T::Space::xl == 16 && T::Space::xxl == 24);
             expect (T::Alpha::disabled == 0.5f && T::Alpha::panel == 0.93f && T::Alpha::separator == 0.35f && T::Alpha::grip == 0.75f);
-            expect (T::Alpha::emptyText == 0.45f && T::Alpha::flashDim == 0.25f);
+            expect (T::Alpha::emptyText == 0.45f && T::Alpha::flashDim == 0.25f && T::Alpha::mutedText == 0.6f && T::Alpha::trackHover == 0.2f && T::Alpha::trackPressed == 0.3f);
+            expect (T::Size::trackWidth == 4 && T::Size::thinLine == 1.5f);
         }
 
         beginTest ("The accent names are stable and round trip");

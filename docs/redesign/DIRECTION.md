@@ -56,13 +56,13 @@ Mema.Re matrix (and every other rotary toggle slider).
 - **Off:** only the background track (4 px, darker than the surface) and the stored value as a **thin 1.5 px arc in the muted colour**; **no thumb**.
 - **On:** value arc 4 px in the **accent**, thumb (small filled circle) in the text colour.
 - **Hover:** the **track becomes lighter** (track mixed ~20 % towards the text colour). No additional ring. A full circle at the arc radius was tried and **rejected** by the owner: it closes the open bottom segment of the rotary and has no meaning.
-- **Dragging:** as on, plus a small value label (e.g. "−6.0 dB") in a pill in text colour – **proposal**, shown in the mock-up, not explicitly discussed.
+- **Dragging:** as on. The small value label (e.g. "−6.0 dB") in a pill in text colour that the mock-up shows is **left out for now**, enhancement option for later (section 6.1).
 - **Focus:** 1 px outline around the cell with the control radius.
 - **Disabled:** alpha as implemented.
 
 ### 3.5 Linear fader, `ToggleStateSlider` linear (B3) — accepted
 Fader strip of Mema.Re after selecting an input or output (no Phase-5 screenshot exists of this view; the README showreel has one).
-- Track 4 px rounded. **Off:** value as thin muted line, hollow thumb with the channel number in muted colour. **On:** value in accent, filled thumb in text colour with the number in surface colour. Dragging: value text next to the thumb (proposal, as 3.4).
+- Track 4 px rounded. **Off:** value as thin muted line, hollow thumb with the channel number in muted colour. **On:** value in accent, filled thumb in text colour with the number in surface colour. Dragging: as on; the value text next to the thumb is left out for now like the label in 3.4.
 
 ### 3.6 Mema crosspoint (`CrosspointsControlComponent`) — accepted
 Mema call out and free window.
@@ -130,7 +130,8 @@ The owner delegated 1 and 2 to the assistant ("whatever makes sense for the new 
 
 1. **Menu font: 16.** One step fewer in the type scale (equals `dialogBody`), and the 3 px radius and 35 px rows read better with slightly smaller menu text. `Type::menu` changes from 17 to 16 together with the popup menu restyle in R2, not before, so the pixels stay unchanged in R1.
 2. **Spacing scale: introduce now**, 4 px base: `Space::xs` 2, `s` 4, `m` 8, `l` 12, `xl` 16, `xxl` 24. Elevation stays surfaces plus 1 px lines (no shadows except the call out box). Literals in the apps are converted to the tokens view by view in R3, without changing pixels unless a view is redrawn anyway.
-3. and 4. remain open and are not blocking R1.
+3. **Value label while dragging (3.4, 3.5): left out for now**, kept as an enhancement option for later. The slider blocks are restyled without it; if it is added later it must work on touch drag as well (section 2.1).
+4. remains open and is not blocking.
 
 ## 7. Decision log (from the design session)
 
