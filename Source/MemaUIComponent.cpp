@@ -262,6 +262,12 @@ MemaUIComponent::MemaUIComponent()
     };
     addAndMakeVisible(m_powerButton.get());
 
+    // the plate is laid out behind the five icon buttons, which therefore have to stay on top of it
+    addAndMakeVisible(m_toolbarPlate);
+    for (auto* button : { m_toggleStandaloneWindowButton.get(), m_audioSetupButton.get(), m_appSettingsButton.get(), m_aboutButton.get(), m_powerButton.get() })
+        if (button)
+            button->setAlwaysOnTop(true);
+
     m_emptySpace = std::make_unique<EmptySpace>();
     addAndMakeVisible(m_emptySpace.get());
 
@@ -339,10 +345,11 @@ void MemaUIComponent::handleEditorSizeChangeRequest(const juce::Rectangle<int>& 
 {
     auto width = requestedSize.getWidth();
     // toolbar row plus its 1 px gap to the editor (see resized()); without the gap the editor is 1 px short and its matrix scrolls needlessly
-    auto height = requestedSize.getHeight() + sc_buttonSize + 1;
+    auto height = requestedSize.getHeight() + sc_toolbarHeight + 1;
 
-    if (width < (2 * sc_loadNetWidth + 5 * sc_buttonSize))
-        width = 2 * sc_loadNetWidth + 5 * sc_buttonSize;
+    const auto minWidth = 2 * sc_loadNetWidth + 5 * sc_buttonSize + 4 * JUCEAppBasics::Theme::Space::xs + 6 * JUCEAppBasics::Theme::Space::s;
+    if (width < minWidth)
+        width = minWidth;
 
     // Limit the size to the usable area of the screen (minus room for the callout border and arrow or the window frame).
     // What does not fit is scrolled within the editor.
@@ -385,41 +392,44 @@ void MemaUIComponent::updateSessionServiceTopology(const JUCEAppBasics::SessionS
 void MemaUIComponent::paint(Graphics &g)
 {
     g.fillAll(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceGapColourId));
+
+    // the toolbar row is a surface of its own: load bars and the plate with the buttons sit on it
+    g.setColour(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+    g.fillRect(getLocalBounds().removeFromTop(sc_toolbarHeight));
 }
 
 void MemaUIComponent::resized()
 {
     auto safeBounds = getLocalBounds();
 
-    auto margin = 1;
-    auto setupElementArea = safeBounds.removeFromTop(sc_buttonSize);
+    using JUCEAppBasics::Theme::Space::s;
+    using JUCEAppBasics::Theme::Space::xs;
+    auto toolbarArea = safeBounds.removeFromTop(sc_toolbarHeight);
     auto contentAreaBounds = safeBounds;
     contentAreaBounds.removeFromTop(1);
 
+    // the buttons sit on a plate that reaches s beyond them, so they keep s to the plate edge on top of the s to the window edge
+    auto setupElementArea = toolbarArea.reduced(s);
+    auto buttonArea = setupElementArea.withTrimmedRight(s);
+
     // buttons from right
-    if (m_powerButton)
-        m_powerButton->setBounds(setupElementArea.removeFromRight(setupElementArea.getHeight()));
-    setupElementArea.removeFromRight(margin);
-    if (m_aboutButton)
-        m_aboutButton->setBounds(setupElementArea.removeFromRight(setupElementArea.getHeight()));
-    setupElementArea.removeFromRight(margin);
-    if (m_appSettingsButton)
-        m_appSettingsButton->setBounds(setupElementArea.removeFromRight(setupElementArea.getHeight()));
-    setupElementArea.removeFromRight(margin);
-    if (m_audioSetupButton)
-        m_audioSetupButton->setBounds(setupElementArea.removeFromRight(setupElementArea.getHeight()));
-    setupElementArea.removeFromRight(margin);
-    if (m_toggleStandaloneWindowButton)
-        m_toggleStandaloneWindowButton->setBounds(setupElementArea.removeFromRight(setupElementArea.getHeight()));
-    setupElementArea.removeFromRight(margin);
+    juce::Component* const buttons[] = { m_powerButton.get(), m_aboutButton.get(), m_appSettingsButton.get(), m_audioSetupButton.get(), m_toggleStandaloneWindowButton.get() };
+    for (auto* button : buttons)
+    {
+        if (button)
+            button->setBounds(buttonArea.removeFromRight(sc_buttonSize));
+        buttonArea.removeFromRight(xs);
+    }
+    m_toolbarPlate.fitTo({ m_toggleStandaloneWindowButton.get(), m_audioSetupButton.get(), m_appSettingsButton.get(), m_aboutButton.get(), m_powerButton.get() });
+    setupElementArea.setRight(m_toolbarPlate.getX() - s);
 
     // load bars from left
     if (m_sysLoadBar)
         m_sysLoadBar->setBounds(setupElementArea.removeFromLeft(sc_loadNetWidth));
-    setupElementArea.removeFromLeft(margin);
+    setupElementArea.removeFromLeft(s);
     if (m_netHealthBar)
         m_netHealthBar->setBounds(setupElementArea.removeFromLeft(sc_loadNetWidth));
-    setupElementArea.removeFromLeft(margin);
+    setupElementArea.removeFromLeft(s);
 
     // correct-background spacing inbetween
     if (m_emptySpace)

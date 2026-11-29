@@ -22,6 +22,8 @@
 
 #include "AudioSelectComponent.h"
 
+#include <Theme.h>
+
 
 namespace Mema
 {
@@ -164,7 +166,7 @@ public:
     std::function<void(juce::Rectangle<int>)> onEditorSizeChangeRequested;
     std::function<void()> onResetToUnity;
 
-    static constexpr int sc_pluginControlHeight = 20;
+    static constexpr int sc_pluginControlHeight = 24 + 4 * JUCEAppBasics::Theme::Space::xs - 1; ///< 24 px buttons on a plate with Space::xs padding, plus the plate's inset; the row itself gets one more pixel (see resized())
     static constexpr int sc_resetButtonSize = 20;
 
 private:
