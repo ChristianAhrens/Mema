@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Mema.Mo and Mema.Re: the toolbar buttons in the upper left corner sit on a see-through plate
 
 ### Changed
+- Linux releases are deb (Debian, Ubuntu, Raspberry Pi OS) and rpm (Fedora, openSUSE) packages for x64 and arm64 with application menu entry and icon that install the required runtime libraries, instead of zip files with a dependency script
 - Redesigned controls in all three apps: rounded buttons with outline mute buttons and accent-filled select buttons, redrawn sliders, combo boxes, tick boxes, scroll bars and tree views, and the accent for the Mema crosspoints, load bars and level meters
 - Text fields in dialogs have the same rounded outline as all other text fields, and tabs are rounded
 - Mema: the toolbar buttons and the plug-in row sit on plates

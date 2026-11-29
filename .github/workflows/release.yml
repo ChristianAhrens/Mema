@@ -152,9 +152,22 @@ jobs:
           for f in *Setup_v${{ env.TAG }}.0.exe; do mv "$f" "${f%.0.exe}.exe"; done
           gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber *Setup_v${{ env.TAG }}.exe
 
-  linux-arm:
+  # Built natively once per CPU architecture and distribution family (no cross compiling): a binary
+  # only installs on the family it was built on (libcurl symbol versions differ), so .deb packages
+  # (Debian, Ubuntu, Raspberry Pi OS) are built on Ubuntu and .rpm packages (Fedora, openSUSE) in a
+  # Fedora container. The packages pull in the JUCE runtime libraries.
+  linux-deb:
     needs: [ tests-mema, tests-mema-mo, tests-mema-re ]
-    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-deb-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -183,23 +196,75 @@ jobs:
         run: |
           cd Resources/Deployment/Linux
           chmod +x build_all.sh build_Mema.sh build_MemaMo.sh build_MemaRe.sh
-          ./build_all.sh
+          ./build_all.sh $(nproc)
 
-      # Same package contents as Resources/Deployment/Linux/create_release_packages.sh
-      - name: Package
+      # Every app binary is called "Mema" by the makefile.
+      - name: Package (deb)
         run: |
-          deps=Resources/Deployment/Linux/get_dependencies_RaspberryPIOS.sh
-          package() { # <name> <binary>
-            zip -j "$1_v${{ env.TAG }}.zip" "$2" CHANGELOG.md LICENSE "$deps"
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          package() { # <app> <binary>
+            Resources/Deployment/Linux/create_linux_package.sh "$1" "$2" "${{ env.TAG }}" packages deb
           }
-          cp Builds/LinuxMakefile/build/Mema Mema
-          cp MemaMo/Builds/LinuxMakefile/build/Mema MemaMo
-          cp MemaRe/Builds/LinuxMakefile/build/Mema MemaRe
-          package Mema Mema
-          package MemaMo MemaMo
-          package MemaRe MemaRe
+          package Mema Builds/LinuxMakefile/build/Mema
+          package MemaMo MemaMo/Builds/LinuxMakefile/build/Mema
+          package MemaRe MemaRe/Builds/LinuxMakefile/build/Mema
 
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber *_v${{ env.TAG }}.zip
+        run: gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.deb
+
+  linux-rpm:
+    needs: [ tests-mema, tests-mema-mo, tests-mema-re ]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: x64
+          - os: ubuntu-24.04-arm
+            name: arm64
+    name: linux-rpm-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    container: fedora:latest
+    steps:
+      # git first, so that checkout fetches the submodules with git instead of the REST API
+      - name: Install JUCE build dependencies
+        run: |
+          dnf install -y \
+            gcc-c++ make git rpm-build gh \
+            alsa-lib-devel pipewire-jack-audio-connection-kit-devel ladspa-devel \
+            libcurl-devel freetype-devel fontconfig-devel \
+            libX11-devel libXcomposite-devel libXcursor-devel libXext-devel libXinerama-devel \
+            libXrandr-devel libXrender-devel webkit2gtk4.1-devel \
+            mesa-libGL-devel mesa-libGLU-devel
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          submodules: recursive
+
+      - name: Build
+        run: |
+          cd Resources/Deployment/Linux
+          chmod +x build_all.sh build_Mema.sh build_MemaMo.sh build_MemaRe.sh
+          ./build_all.sh $(nproc)
+
+      # Every app binary is called "Mema" by the makefile.
+      - name: Package (rpm)
+        run: |
+          chmod +x Resources/Deployment/Linux/create_linux_package.sh
+          package() { # <app> <binary>
+            Resources/Deployment/Linux/create_linux_package.sh "$1" "$2" "${{ env.TAG }}" packages rpm
+          }
+          package Mema Builds/LinuxMakefile/build/Mema
+          package MemaMo MemaMo/Builds/LinuxMakefile/build/Mema
+          package MemaRe MemaRe/Builds/LinuxMakefile/build/Mema
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          gh release upload "${{ env.TAG }}" --repo "${{ github.repository }}" --clobber packages/*_v${{ env.TAG }}_Linux-${{ matrix.name }}.rpm
