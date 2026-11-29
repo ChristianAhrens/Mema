@@ -14,7 +14,7 @@ See [LATEST RELEASE](https://github.com/ChristianAhrens/Mema/releases/latest) fo
 
 1. Move the `[Unreleased]` entries of `CHANGELOG.md` into a new `[x.y.z] date` section and set `version="x.y.z"` in `Mema.jucer`, `MemaMo/MemaMo.jucer` and `MemaRe/MemaRe.jucer`.
 2. Tag and push: `git tag x.y.z && git push origin x.y.z` (no `v` prefix).
-3. The *Release* workflow builds, tests and uploads all packages to a **draft** release whose text is the CHANGELOG section plus direct download links. Replace the macOS disk images by locally signed and notarized ones, then publish the draft.
+3. The *Release* workflow builds, tests and uploads all packages (macOS disk images, Windows installers, and `.deb` and `.rpm` packages for Linux x64 and arm64) to a **draft** release whose text is the CHANGELOG section plus direct download links. Replace the macOS disk images by locally signed and notarized ones, then publish the draft.
 
 
 |Platform|Mema status|Mema.Mo status|Mema.Re status|
@@ -288,7 +288,7 @@ In [macOS buildscripts](Resources/Deployment/macOS), shellscripts for automated 
 
 In [Windows buildscripts](Resources/Deployment/Windows), bash scripts for automated building of the app and installer (Innosetup based) are kept. These require a properly prepared machine to run on (innosetup installation).
 
-In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically.
+In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically. `get_dependencies_Fedora.sh` does the same for Fedora (dnf), and `create_linux_package.sh` creates the `.deb` and `.rpm` package of a built app (installed as `mema`, `mema-mo` and `mema-re` with application menu entry and icon, and the runtime libraries as package dependencies).
 
 <a name="buildMemaMo" />
 
@@ -302,7 +302,7 @@ In [iOS buildscripts](Resources/Deployment/iOS), shellscripts for automated buil
 
 In [Windows buildscripts](Resources/Deployment/Windows), bash scripts for automated building of the app and installer (Innosetup based) are kept. These require a properly prepared machine to run on (innosetup installation).
 
-In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically.
+In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically. `get_dependencies_Fedora.sh` does the same for Fedora (dnf), and `create_linux_package.sh` creates the `.deb` and `.rpm` package of a built app (installed as `mema`, `mema-mo` and `mema-re` with application menu entry and icon, and the runtime libraries as package dependencies).
 
 <a name="buildMemaRe" />
 
@@ -316,7 +316,7 @@ In [iOS buildscripts](Resources/Deployment/iOS), shellscripts for automated buil
 
 In [Windows buildscripts](Resources/Deployment/Windows), bash scripts for automated building of the app and installer (Innosetup based) are kept. These require a properly prepared machine to run on (innosetup installation).
 
-In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically.
+In [Linux buildscripts](Resources/Deployment/Linux), shell scripts for automated building of the app are kept. These are aimed at building on Debian/Ubuntu/RaspberryPiOS and TRY to collect the required dev packages via apt packetmanager automatically. `get_dependencies_Fedora.sh` does the same for Fedora (dnf), and `create_linux_package.sh` creates the `.deb` and `.rpm` package of a built app (installed as `mema`, `mema-mo` and `mema-re` with application menu entry and icon, and the runtime libraries as package dependencies).
 
 <a name="runonbullseye" />
 

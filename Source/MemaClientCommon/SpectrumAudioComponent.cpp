@@ -71,14 +71,14 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
     auto outerMargin = 6;
     auto channelMargin = outerMargin; // margin between channel plots
     auto channelLabelWidth = 20; // width for channel number area
-    auto buttonStripHeight = 22; // strip above the plots that holds the channel count button, so it does not cover the channel numbers
+    auto buttonStripHeight = 0; // the channel count button lies over the lower left corner of the last plot, as in the waveform view
     auto numVisibleChannels = getNumVisibleChannels();
 
     if (numVisibleChannels == 0)
         return;
 
     auto totalWidth = width - 2 * outerMargin - channelLabelWidth;
-    auto totalHeight = height - buttonStripHeight - 2 * outerMargin - outerMargin; // space for button strip at top and legend at bottom
+    auto totalHeight = height - buttonStripHeight - 2 * outerMargin - outerMargin; // space for the legend at the bottom
 
     // Calculate height per channel plot including margins
     auto totalChannelMargins = (numVisibleChannels - 1) * channelMargin;
@@ -95,7 +95,7 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
 
     auto holdColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringHoldColourId);
     auto peakColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringPeakColourId);
-    auto markerColour = getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId);
+    auto markerColour = getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(0.5f * JUCEAppBasics::Theme::Alpha::separator);
     auto legendColour = getLookAndFeel().findColour(juce::DrawableButton::textColourOnId);
 
     // Draw each channel in its own plot area
@@ -115,9 +115,10 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
         auto visuAreaWidth = totalWidth;
         auto visuAreaHeight = channelPlotHeight;
 
-        // Fill this channel's visualization area background
+        // Fill this channel's visualization area background: a recessed box with rounded corners
+        const auto plateRadius = static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius);
         g.setColour(getLookAndFeel().findColour(juce::Slider::backgroundColourId));
-        g.fillRect(visuArea);
+        g.fillRoundedRectangle(visuArea.toFloat(), plateRadius);
 
         // Draw channel number area on the right
         juce::Rectangle<int> channelLabelArea(outerMargin + totalWidth, visuAreaY, channelLabelWidth, channelPlotHeight);
@@ -126,10 +127,17 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
 
         // Draw channel number
         g.setFont(JUCEAppBasics::Theme::Type::visuLegend);
-        g.setColour(legendColour);
+        const auto hasSignal = !plotPoints.peaks.empty() && *std::max_element(plotPoints.peaks.begin(), plotPoints.peaks.end()) > 0.0001f;
+        g.setColour(hasSignal ? legendColour : legendColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
         g.drawText(juce::String(channelIdx + 1),
             channelLabelArea.toFloat(),
             juce::Justification::centred, true);
+
+        // everything that follows is drawn inside the box
+        juce::Path visuAreaClip;
+        visuAreaClip.addRoundedRectangle(visuArea.toFloat(), plateRadius);
+        g.saveState();
+        g.reduceClipRegion(visuAreaClip);
 
         // Draw marker lines
         auto markerLineValues = std::vector<float>{ 20.f, 30.f, 40.f, 50.f, 60.f, 70.f, 80.f, 90.f, 100.f, 200.f, 300.f, 400.f, 500.f, 600.f, 700.f, 800.f, 900.f, 1000.f, 2000.f, 3000.f, 4000.f, 5000.f, 6000.f, 7000.f, 8000.f, 9000.f, 10000.f, 20000.f };
@@ -142,12 +150,23 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
             g.drawLine(juce::Line<float>(posX, visuAreaOrigY, posX, visuAreaOrigY - visuAreaHeight));
         }
 
-        // Draw dBFS label
-        g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
-        g.setColour(getLookAndFeel().findColour(juce::LookAndFeel_V4::ColourScheme::menuText));
-        g.drawText(juce::String(ProcessorDataAnalyzer::getGlobalMindB()) + " ... " + juce::String(ProcessorDataAnalyzer::getGlobalMaxdB()) + " dBFS",
-            juce::Rectangle<float>(visuAreaOrigX + visuAreaWidth - 120.0f, float(visuAreaY), 110.0f, float(outerMargin)),
-            juce::Justification::centred, true);
+        // level reference: faint lines at -24 and -48 dB, labelled in the first strip only
+        {
+            const auto mindB = static_cast<float>(ProcessorDataAnalyzer::getGlobalMindB());
+            const auto maxdB = static_cast<float>(ProcessorDataAnalyzer::getGlobalMaxdB());
+            g.setFont(JUCEAppBasics::Theme::Type::visuCaption);
+            for (auto dB : { -24, -48 })
+            {
+                const auto lineY = visuAreaOrigY - ((static_cast<float>(dB) - mindB) / (maxdB - mindB)) * static_cast<float>(visuAreaHeight);
+                g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::separator));
+                g.drawHorizontalLine(juce::roundToInt(lineY), visuAreaOrigX + 4.0f, visuAreaOrigX + static_cast<float>(visuAreaWidth) - 4.0f);
+                if (channelIdx == 0)
+                {
+                    g.setColour(getLookAndFeel().findColour(juce::TextButton::textColourOffId).withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
+                    g.drawText(juce::String(dB), juce::Rectangle<float>(visuAreaOrigX + static_cast<float>(visuAreaWidth) - 34.0f, lineY - 11.0f, 30.0f, 10.0f), juce::Justification::centredRight);
+                }
+            }
+        }
 
         // Draw spectrum curve for this channel
         if (!plotPoints.peaks.empty() && plotPoints.holds.size() == plotPoints.peaks.size())
@@ -222,12 +241,20 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
                     peakPath.lineTo(juce::Point<float>(pointX, peakY));
                 }
 
+                // back to front as the meter bars: the peak graph with a fill below it, then the hold line
+                auto peakAreaPath = peakPath;
+                peakAreaPath.lineTo(juce::Point<float>(peakAreaPath.getCurrentPosition().getX(), visuAreaOrigY));
+                peakAreaPath.lineTo(juce::Point<float>(startX, visuAreaOrigY));
+                peakAreaPath.closeSubPath();
+                g.setColour(peakColour.withMultipliedAlpha(0.45f));
+                g.fillPath(peakAreaPath);
+                g.setColour(peakColour);
+                g.strokePath(peakPath, juce::PathStrokeType(JUCEAppBasics::Theme::Size::thinLine));
                 g.setColour(holdColour);
                 g.strokePath(holdPath, juce::PathStrokeType(1));
-                g.setColour(peakColour);
-                g.strokePath(peakPath, juce::PathStrokeType(3));
             }
         }
+        g.restoreState();
     }
 
     // Draw frequency legend at the bottom
@@ -240,7 +267,7 @@ void SpectrumAudioComponent::paint(juce::Graphics & g)
         auto skewedProportionX = (log10(freq) - logScaleMin) / logScaleRange;
         auto posX = float(outerMargin) + (static_cast<float>(totalWidth) * skewedProportionX);
 
-        g.setColour(legendColour);
+        g.setColour(legendColour.withMultipliedAlpha(JUCEAppBasics::Theme::Alpha::mutedText));
         g.drawText(label,
             juce::Rectangle<float>(posX - 0.5f * legendValueWidth, float(legendY), legendValueWidth, float(outerMargin)),
             juce::Justification::centred, true);
@@ -255,7 +282,12 @@ void SpectrumAudioComponent::resized()
     ignoreUnused(legendArea);
 
     if (m_chNumSelButton)
-        m_chNumSelButton->setBounds(bounds.removeFromTop(22).removeFromRight(22));
+    {
+        // lower left corner of the last plot, same place as in the waveform view; the frequency legend lies below the plots
+        const auto outerMargin = 6;
+        const auto buttonSize = 22;
+        m_chNumSelButton->setBounds(juce::Rectangle<int>(outerMargin + 2, bounds.getHeight() - 2 * outerMargin - buttonSize - 2, buttonSize, buttonSize));
+    }
 
     AbstractAudioVisualizer::resized();
 }

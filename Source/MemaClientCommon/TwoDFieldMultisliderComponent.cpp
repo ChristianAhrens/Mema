@@ -292,12 +292,20 @@ void TwoDFieldMultisliderComponent::paintCircularLevelIndication(juce::Graphics&
         auto textRect = juce::Rectangle<float>(juce::GlyphArrangement::getStringWidth(g.getCurrentFont(), channelName), g.getCurrentFont().getHeight());
         auto angle = getAngleForChannelTypeInCurrentConfiguration(channelType);
         auto textRectOffset = juce::Point<int>(-int(textRect.getWidth() / 2.0f), 0);
+        // the input knobs sit on the rim of the circle: keep the legend clear of them, outside the knob
+        const auto knobClearance = int(0.5f * static_cast<float>(m_thumbWidth)) + 1;
         if (90.0f < angle)
+        {
             angle += 180.0f;
+            textRectOffset.addXY(0, knobClearance);
+        }
         else if (-90.0f > angle)
+        {
             angle -= 180.0f;
+            textRectOffset.addXY(0, knobClearance);
+        }
         else
-            textRectOffset.addXY(0, -int(g.getCurrentFont().getHeight()));
+            textRectOffset.addXY(0, -int(g.getCurrentFont().getHeight()) - knobClearance);
         auto angleRad = juce::degreesToRadians(angle);
 
         g.saveState();

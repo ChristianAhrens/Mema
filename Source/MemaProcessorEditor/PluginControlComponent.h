@@ -181,10 +181,7 @@ public:
     ~Spacing() = default;
 
     //==============================================================================
-    void paint(Graphics& g) override
-    {
-        g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
-    };
+    void paint(Graphics&) override {} // transparent: the plate behind the row shows through
 
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Spacing)
@@ -344,6 +341,9 @@ public:
     //==============================================================================
     void paint (Graphics&) override;
     void resized() override;
+
+    /** The rounded surface that carries all controls of the row. */
+    juce::Rectangle<int> getPlateBounds() const;
     void lookAndFeelChanged() override;
 
     //==============================================================================

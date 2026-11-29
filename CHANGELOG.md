@@ -5,6 +5,21 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Mema.Mo: faint level rings in the 2D fields, a dB scale on the meter bridge and a quiet dB reference in the spectrum
+- Mema.Mo and Mema.Re: the toolbar buttons in the upper left corner sit on a see-through plate
+
+### Changed
+- Linux releases are deb (Debian, Ubuntu, Raspberry Pi OS) and rpm (Fedora, openSUSE) packages for x64 and arm64 with application menu entry and icon that install the required runtime libraries, instead of zip files with a dependency script
+- Redesigned controls in all three apps: rounded buttons with outline mute buttons and accent-filled select buttons, redrawn sliders, combo boxes, tick boxes, scroll bars and tree views, and the accent for the Mema crosspoints, load bars and level meters
+- Text fields in dialogs have the same rounded outline as all other text fields, and tabs are rounded
+- Mema: the toolbar buttons and the plug-in row sit on plates
+- Mema.Mo: spectrum, waveform, meter and 2D field areas are rounded boxes; the spectrum draws the peak graph with a fill below it
+- Mema.Re: the loudspeaker names of the panning view are drawn outside the input knobs
+
+### Fixed
+- Mema.Mo: the two circles of a 2D field and their channel names no longer overlap at some window shapes
+- Mema.Mo and Mema.Re: Join session is only enabled while a session that can be joined is selected
 
 ## [0.12.0] 2026-11-28
 ### Added

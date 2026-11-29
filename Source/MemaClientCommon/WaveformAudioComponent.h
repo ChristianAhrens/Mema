@@ -53,6 +53,7 @@ private:
     std::unique_ptr<juce::DrawableButton>                   m_chNumSelButton;
 
     //==============================================================================
+    std::vector<bool> m_channelHasSignal;   ///< per channel: whether the last audio buffer was not silent
     int m_numAvailableChannels = 0;
     int m_numVisibleChannels = 1;
     int m_legendWidth = 20;

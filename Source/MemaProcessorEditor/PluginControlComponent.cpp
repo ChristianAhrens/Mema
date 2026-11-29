@@ -495,8 +495,9 @@ void PluginControlComponent::showParameterConfig()
 
 void PluginControlComponent::resized()
 {
-    auto bounds = getLocalBounds();
-	auto margin = 1;
+    // all controls of the row sit on one plate
+    auto bounds = getPlateBounds().reduced(JUCEAppBasics::Theme::Space::xs);
+	auto margin = JUCEAppBasics::Theme::Space::xs;
 
 	if (m_enableButton)
 		m_enableButton->setBounds(bounds.removeFromLeft(bounds.getHeight()));
@@ -523,7 +524,15 @@ void PluginControlComponent::resized()
 void PluginControlComponent::paint(Graphics& g)
 {
 	// (Our component is opaque, so we must completely fill the background with a solid colour)
-	g.fillAll(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceGapColourId));
+	g.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+
+	g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfacePlateColourId));
+	g.fillRoundedRectangle(getPlateBounds().toFloat(), static_cast<float>(JUCEAppBasics::Theme::Size::plateRadius));
+}
+
+juce::Rectangle<int> PluginControlComponent::getPlateBounds() const
+{
+	return getLocalBounds().reduced(JUCEAppBasics::Theme::Space::s, JUCEAppBasics::Theme::Space::xs);
 }
 
 void PluginControlComponent::lookAndFeelChanged()

@@ -91,6 +91,9 @@ void PanningControlComponent::paint(juce::Graphics& g)
     auto bounds = getLocalBounds();
     g.fillRect(bounds.removeFromTop(ctrlsSize).removeFromRight(getWidth() - ctrlsSize));
     g.fillRect(bounds);
+
+    // upper-left corner: the colour of the controls areas, the toolbar plate lies on it
+    g.fillRect(juce::Rectangle<int>(0, 0, ctrlsSize, ctrlsSize));
 }
 
 void PanningControlComponent::resized()
@@ -346,6 +349,7 @@ void PanningControlComponent::rebuildInputControls(bool force)
             m_inputMuteButtons.at(i)->setClickingTogglesState(true);
             m_inputMuteButtons.at(i)->setToggleState((getInputMuteStates().count(in) != 0 ? getInputMuteStates().at(in) : false), juce::dontSendNotification);
             m_inputMuteButtons.at(i)->setColour(juce::TextButton::ColourIds::buttonOnColourId, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::StateMuteColourId));
+            JUCEAppBasics::CustomLookAndFeel::markAsMuteButton(*m_inputMuteButtons.at(i));
             m_inputMuteButtons.at(i)->onClick = [this, i] {
                 auto inputMuteStates = std::map<std::uint16_t, bool>();
                 auto in = std::uint16_t(i + 1);

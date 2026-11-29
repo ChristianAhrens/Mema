@@ -322,6 +322,14 @@ void MemaMoComponent::paint(Graphics &g)
 
 void MemaMoComponent::resized()
 {
+    // the visualisations are boxes with rounded corners
+    if (m_inputMeteringComponent)
+        m_inputMeteringComponent->setRoundedCorners(true);
+    if (m_outputMeteringComponent)
+        m_outputMeteringComponent->setRoundedCorners(true);
+    if (m_outputFieldComponent)
+        m_outputFieldComponent->setRoundedCorners(true);
+
     if (m_inputMeteringComponent && m_outputFieldComponent)
     {
         auto margin = 8;
@@ -336,6 +344,7 @@ void MemaMoComponent::resized()
             auto inputsBounds = bounds;
             inputsBounds.removeFromRight(margin / 2);
 
+            m_inputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
             m_inputMeteringComponent->setBounds(inputsBounds);
             m_outputFieldComponent->setBounds(outputsBounds);
         }
@@ -347,6 +356,7 @@ void MemaMoComponent::resized()
             auto inputBounds = bounds;
             inputBounds.removeFromBottom(margin / 2);
 
+            m_inputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
             m_inputMeteringComponent->setBounds(inputBounds);
             m_outputFieldComponent->setBounds(outputBounds);
         }
@@ -372,6 +382,9 @@ void MemaMoComponent::resized()
             auto outputsBounds = bounds;
             outputsBounds.removeFromLeft(margin / 2);
 
+            // each box has its own labels, on the right side so that the toolbar plate at the top left stays clear of them
+            m_inputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
+            m_outputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
             m_inputMeteringComponent->setBounds(inputsBounds);
             m_outputMeteringComponent->setBounds(outputsBounds);
         }
@@ -383,6 +396,8 @@ void MemaMoComponent::resized()
             auto outputBounds = bounds;
             outputBounds.removeFromTop(margin / 2);
 
+            m_inputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
+            m_outputMeteringComponent->setScaleLabels(Mema::MeterbridgeComponent::ScaleLabels::Right);
             m_inputMeteringComponent->setBounds(inputBounds);
             m_outputMeteringComponent->setBounds(outputBounds);
         }

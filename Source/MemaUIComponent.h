@@ -24,6 +24,7 @@
 
 #include <CustomLookAndFeel.h>
 #include <ServiceTopologyManager.h>
+#include <ToolbarPlate.h>
 
 class LoadBar;
 class NetworkHealthBar;
@@ -220,6 +221,7 @@ private:
     std::unique_ptr<juce::DrawableButton>       m_aboutButton; ///< Button that shows the about component popup.
     std::unique_ptr<juce::DrawableButton>       m_powerButton; ///< Button that quits/closes the application.
     std::unique_ptr<EmptySpace>                 m_emptySpace; ///< Spacer component used in the toolbar layout.
+    JUCEAppBasics::ToolbarPlate                 m_toolbarPlate; ///< Surface behind the toolbar icon buttons.
     std::unique_ptr<LoadBar>                    m_sysLoadBar; ///< Horizontal progress bar showing CPU audio processing load (0–100 %).
     std::unique_ptr<LoadBar>                    m_netHealthBar; ///< Horizontal bar showing aggregate network traffic to/from connected clients.
 
@@ -236,6 +238,7 @@ private:
     juce::Colour m_meteringColour = juce::Colours::forestgreen; ///< Currently active metering bar colour.
 
     static constexpr int sc_buttonSize = JUCEAppBasics::Theme::Size::toolbarIconCompact; ///< Fixed width and height of all toolbar icon buttons, in pixels.
+    static constexpr int sc_toolbarHeight = sc_buttonSize + 2 * JUCEAppBasics::Theme::Space::s; ///< Height of the toolbar row: the buttons plus the padding of the plate behind them.
     static constexpr int sc_loadNetWidth = 70; ///< Fixed width of the CPU and network load bars, in pixels.
     static constexpr int sc_screenMarginWidth = 60;  ///< Horizontal room kept free on the screen for the callout border / window frame, in pixels.
     static constexpr int sc_screenMarginHeight = 100; ///< Vertical room kept free on the screen for the callout border and arrow or the window frame, in pixels.

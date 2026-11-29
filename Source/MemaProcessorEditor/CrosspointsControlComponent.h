@@ -47,30 +47,62 @@ public:
     //==============================================================================
     void paint(Graphics& g) override
     {
+        // all states lie on one scale: ring (off), partly filled (gain) and filled (unity), the inner fill in the accent, the ring neutral
+        auto& laf = getLookAndFeel();
+        const auto accent = laf.findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId);
+        const auto textColour = laf.findColour(juce::TextButton::ColourIds::textColourOnId);
+        const auto lineColour = laf.findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceLineColourId);
+
+        if (!isEnabled())
+            g.beginTransparencyLayer(JUCEAppBasics::Theme::Alpha::disabled);
+
         auto bounds = getLocalBounds().reduced(2).toFloat();
-        g.setColour(getLookAndFeel().findColour(juce::TextButton::ColourIds::textColourOnId));
         if (m_checked)
         {
             auto circleBounds = bounds.reduced(2);
             auto centre = circleBounds.getCentre();
-            juce::Path p;            
-            p.addCentredArc(centre.getX(),
-                centre.getY(),
-                0.25f * circleBounds.getWidth(),
-                0.25f * circleBounds.getHeight(),
-                0.0f,
-                arcStartRad,
-                arcStartRad + 2.0f * pi * (m_isDragging ? m_tempFactorWhileDragging : m_factor),
-                true);
-            g.strokePath(p, { 0.5f * circleBounds.getWidth(), juce::PathStrokeType::mitered });
+            const auto factor = m_isDragging ? m_tempFactorWhileDragging : m_factor;
+            g.setColour(accent);
+            if (factor >= 1.0f)
+            {
+                g.fillEllipse(circleBounds);
+            }
+            else
+            {
+                juce::Path p;
+                p.addCentredArc(centre.getX(),
+                    centre.getY(),
+                    0.25f * circleBounds.getWidth(),
+                    0.25f * circleBounds.getHeight(),
+                    0.0f,
+                    arcStartRad,
+                    arcStartRad + 2.0f * pi * factor,
+                    true);
+                g.strokePath(p, { 0.5f * circleBounds.getWidth(), juce::PathStrokeType::mitered });
+            }
+
+            // the outline stays neutral, only the inner part carries the accent
+            g.setColour(textColour);
+            g.drawEllipse(bounds, 1.0f);
         }
-        
-        g.drawEllipse(bounds, 1.0f);
+        else if (m_isHovered && isEnabled())
+        {
+            g.setColour(textColour);
+            g.drawEllipse(bounds, 1.5f);
+        }
+        else
+        {
+            g.setColour(lineColour);
+            g.drawEllipse(bounds, 1.0f);
+        }
+
+        if (!isEnabled())
+            g.endTransparencyLayer();
 
 #if !funktioniertnochtnicht
         if (m_isDragging)
         {
-            g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::ColourIds::MeteringRmsColourId));
+            g.setColour(getLookAndFeel().findColour(juce::TextButton::ColourIds::textColourOnId));
             g.setFont(g.getCurrentFont().withStyle(juce::Font::FontStyleFlags::bold).withHeight(0.4f * getHeight()));
             g.drawFittedText(juce::String(juce::Decibels::gainToDecibels(m_factor, static_cast<float>(ProcessorDataAnalyzer::getGlobalMindB())), 1) + " dB", getLocalBounds(), juce::Justification::centred, 1);
         }
@@ -108,6 +140,16 @@ public:
     }
 
     //==============================================================================
+    void mouseEnter(const MouseEvent&) override
+    {
+        m_isHovered = true;
+        repaint();
+    }
+    void mouseExit(const MouseEvent&) override
+    {
+        m_isHovered = false;
+        repaint();
+    }
     void mouseUp(const MouseEvent& e) override
     {
         if (!m_isDragging && getLocalBounds().contains(e.getPosition()))
@@ -164,6 +206,7 @@ private:
     float m_tempFactorWhileDragging = 1.0f;
     CrosspointIdent m_ident = { -1, -1 };
     bool m_isDragging = false;
+    bool m_isHovered = false;
 };
 
 /** @class CrosspointsControlComponent @brief Matrix grid component showing and controlling all input×output crosspoints. */

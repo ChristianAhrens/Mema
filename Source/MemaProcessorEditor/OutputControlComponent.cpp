@@ -32,6 +32,7 @@ OutputControlComponent::OutputControlComponent()
     setUsesValuesInDB(true);
 
     m_outputLevels = std::make_unique<MeterbridgeComponent>(MeterbridgeComponent::Direction::Vertical);
+    m_outputLevels->setShowScale(false);
     addAndMakeVisible(m_outputLevels.get());
 }
 
@@ -138,6 +139,7 @@ void OutputControlComponent::setChannelCount(std::uint16_t channelCount)
                 m_outputMutes.at(channel)->setClickingTogglesState(true);
                 m_outputMutes.at(channel)->addListener(this);
                 m_outputMutes.at(channel)->setColour(juce::TextButton::ColourIds::buttonOnColourId, getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::StateMuteColourId));
+                JUCEAppBasics::CustomLookAndFeel::markAsMuteButton(*m_outputMutes.at(channel));
                 addAndMakeVisible(m_outputMutes.at(channel).get());
             }
         }
