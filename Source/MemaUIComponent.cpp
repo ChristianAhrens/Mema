@@ -37,11 +37,18 @@ public:
         auto margin = 1.0f;
 
         auto bounds = getLocalBounds().toFloat();
+        const auto radius = float(JUCEAppBasics::Theme::Size::controlRadius);
 
-        g.setColour(getLookAndFeel().findColour(juce::LookAndFeel_V4::ColourScheme::windowBackground));
-        g.fillRect(bounds);
+        // recessed track, the bars are clipped to its rounded shape
+        g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::SurfaceTrackColourId));
+        g.fillRoundedRectangle(bounds, radius);
 
-        auto barBounds = bounds.reduced(margin);
+        juce::Path clipPath;
+        clipPath.addRoundedRectangle(bounds, radius);
+        g.saveState();
+        g.reduceClipRegion(clipPath);
+
+        auto barBounds = bounds.reduced(0.0f);
 
         auto loadBarHeight = barBounds.getHeight();
         if (!m_loadsPercent.empty())
@@ -84,7 +91,7 @@ public:
             }
             else
             {
-                g.setColour(getLookAndFeel().findColour(juce::TextButton::ColourIds::buttonColourId));
+                g.setColour(getLookAndFeel().findColour(JUCEAppBasics::CustomLookAndFeel::MeteringRmsColourId));
                 g.fillRect(individualBarBounds.removeFromLeft(individualBarBounds.getWidth() * (float(normalPercent) / 100.0f)));
                 if (warningPercent > 0)
                 {
@@ -106,6 +113,8 @@ public:
 
         if (!m_loadsPercent.empty())
             avgLoad /= int(m_loadsPercent.size());
+
+        g.restoreState();
 
         auto labelText = m_label;
         if (m_showPercent)

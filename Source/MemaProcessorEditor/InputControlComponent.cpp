@@ -32,6 +32,7 @@ InputControlComponent::InputControlComponent()
     setUsesValuesInDB(true);
 
     m_inputLevels = std::make_unique<MeterbridgeComponent>(MeterbridgeComponent::Direction::Horizontal);
+    m_inputLevels->setShowScale(false);
     addAndMakeVisible(m_inputLevels.get());
 }
 

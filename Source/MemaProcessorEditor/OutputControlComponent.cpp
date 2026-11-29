@@ -32,6 +32,7 @@ OutputControlComponent::OutputControlComponent()
     setUsesValuesInDB(true);
 
     m_outputLevels = std::make_unique<MeterbridgeComponent>(MeterbridgeComponent::Direction::Vertical);
+    m_outputLevels->setShowScale(false);
     addAndMakeVisible(m_outputLevels.get());
 }
 
