@@ -103,7 +103,7 @@ All other tokens of `Theme.h` stay. Every new token goes into `ThemeGoldenValues
 
 Mocked so far: **Mema.Re fader bank in matrix state** (size M), pixel-identical layout, blocks 3.1–3.4 applied, toolbar plate, thin scroll bars. `--noconfigui` only hides the toolbar plate.
 
-Not mocked yet; to be mocked and approved before the app is changed: Mema call out and free window; Mema.Mo meter bridge, 2D field, waveform, spectrum, discover; Mema.Re fader strip, panning, plug-in view; Umsci scene, panels, connecting/disconnected.
+Mocked up, approved and built (2026-11-29): Mema call out and free window (toolbar and plug-in row on plates, outline mute buttons); Mema.Mo meter bridge, 2D field, waveform, spectrum and discover; Mema.Re panning legend and plug-in header. The Mema.Re fader strip needed no change beyond the blocks. Not mocked yet; to be mocked and approved before the app is changed: Umsci scene, panels, connecting/disconnected.
 
 Facts from the analysis that the mock-ups and R3 must respect (the early draft got them wrong):
 - Mema.Re has no separate matrix mode: the matrix is the fader bank without a selection; selecting an input or output switches to a fader strip. Select buttons are exclusive across inputs and outputs.
@@ -131,7 +131,7 @@ The owner delegated 1 and 2 to the assistant ("whatever makes sense for the new 
 1. **Menu font: 16.** One step fewer in the type scale (equals `dialogBody`), and the 3 px radius and 35 px rows read better with slightly smaller menu text. `Type::menu` changes from 17 to 16 together with the popup menu restyle in R2, not before, so the pixels stay unchanged in R1.
 2. **Spacing scale: introduce now**, 4 px base: `Space::xs` 2, `s` 4, `m` 8, `l` 12, `xl` 16, `xxl` 24. Elevation stays surfaces plus 1 px lines (no shadows except the call out box). Literals in the apps are converted to the tokens view by view in R3, without changing pixels unless a view is redrawn anyway.
 3. **Value label while dragging (3.4, 3.5): left out for now**, kept as an enhancement option for later. The slider blocks are restyled without it; if it is added later it must work on touch drag as well (section 2.1).
-4. remains open and is not blocking.
+4. **Answered (2026-11-29):** the 2D fields of Mema.Mo use the same line and track roles as the meters (neutral outline and axes, faint level rings at the meter bridge ticks instead of the range text). Umsci follows the same scheme when it is redesigned.
 
 ## 7. Decision log (from the design session)
 
