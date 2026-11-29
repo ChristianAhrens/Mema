@@ -52,6 +52,9 @@ public:
 private:
     //==============================================================================
     void setDiscoveredServiceTopology(const JUCEAppBasics::SessionServiceTopology& topology);
+    /** Joining is only possible with a joinable session selected in the tree; the button is the primary action then. */
+    void updateSelectServiceButton();
+    juce::Rectangle<int> getTreeBoxBounds() const;
     
     //==============================================================================
     std::unique_ptr<juce::Label>                            m_discoveredTopologyLabel;
